@@ -1,765 +1,35 @@
 {
   "bids": {
-    "base_url": "https://apis.data.go.kr/1230000/ad/BidPublicInfoService",
+    "base_url": "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02",
     "source": "https://www.data.go.kr/data/15129394/openapi.do",
-    "checked": "2026-10-24",
+    "checked": "2026-12-02",
+    "operation_aliases": {
+      "getBidPblancListInfoCnstwk": "getBidPblancListInfoCnstwk02",
+      "getBidPblancListInfoServc": "getBidPblancListInfoServc02",
+      "getBidPblancListInfoFrgcpt": "getBidPblancListInfoFrgcpt02",
+      "getBidPblancListInfoThng": "getBidPblancListInfoThng02",
+      "getBidPblancListInfoThngBsisAmount": "getBidPblancListInfoThngBsisAmount02",
+      "getBidPblancListInfoEtcPPSSrch": "getBidPblancListInfoEtcPPSSrch02",
+      "getBidPblancListPPIFnlRfpIssAtchFileInfo": "getBidPblancListPPIFnlRfpIssAtchFileInfo02",
+      "getBidPblancListBidPrceCalclAInfo": "getBidPblancListBidPrceCalclAInfo02",
+      "getBidPblancListInfoEtc": "getBidPblancListInfoEtc02",
+      "getBidPblancListInfoEorderAtchFileInfo": "getBidPblancListInfoEorderAtchFileInfo02",
+      "getBidPblancListInfoFrgcptPurchsObjPrdct": "getBidPblancListInfoFrgcptPurchsObjPrdct02",
+      "getBidPblancListInfoServcPurchsObjPrdct": "getBidPblancListInfoServcPurchsObjPrdct02",
+      "getBidPblancListInfoThngPurchsObjPrdct": "getBidPblancListInfoThngPurchsObjPrdct02",
+      "getBidPblancListInfoPrtcptPsblRgn": "getBidPblancListInfoPrtcptPsblRgn02",
+      "getBidPblancListInfoLicenseLimit": "getBidPblancListInfoLicenseLimit02",
+      "getBidPblancListInfoCnstwkBsisAmount": "getBidPblancListInfoCnstwkBsisAmount02",
+      "getBidPblancListInfoThngPPSSrch": "getBidPblancListInfoThngPPSSrch02",
+      "getBidPblancListInfoFrgcptPPSSrch": "getBidPblancListInfoFrgcptPPSSrch02",
+      "getBidPblancListInfoServcPPSSrch": "getBidPblancListInfoServcPPSSrch02",
+      "getBidPblancListInfoCnstwkPPSSrch": "getBidPblancListInfoCnstwkPPSSrch02",
+      "getBidPblancListInfoChgHstryServc": "getBidPblancListInfoChgHstryServc02",
+      "getBidPblancListInfoChgHstryCnstwk": "getBidPblancListInfoChgHstryCnstwk02",
+      "getBidPblancListInfoChgHstryThng": "getBidPblancListInfoChgHstryThng02",
+      "getBidPblancListInfoServcBsisAmount": "getBidPblancListInfoServcBsisAmount02"
+    },
     "operations": {
-      "getBidPblancListInfoCnstwk": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "type": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "drwtPrdprcNum",
-          "dcmtgOprtnPlce",
-          "rbidPermsnYn",
-          "pqApplDocRcptMthdNm",
-          "bidNtceNo",
-          "reNtceYn",
-          "rgstTyNm",
-          "ntceKindNm",
-          "refNo",
-          "incntvRgnNm4",
-          "bidNtceOrd",
-          "dcmtgOprtnDt",
-          "intrbidYn",
-          "subsiCnsttyIndstrytyEvlRt9",
-          "cmmnSpldmdMethdCd",
-          "cmmnSpldmdMethdNm",
-          "stdNtceDocUrl",
-          "rgnDutyJntcontrctYn",
-          "chgNtceRsn",
-          "rbidOpengDt",
-          "ciblAplYn",
-          "arsltCmptYn",
-          "pqEvalYn",
-          "ntceDscrptYn",
-          "indutyVAT",
-          "indstrytyMfrcFldEvlYn",
-          "bidWgrnteeRcptClseDt",
-          "dminsttOfclEmailAdrs",
-          "indstrytyLmtYn",
-          "subsiCnsttyIndstrytyEvlRt2",
-          "subsiCnsttyIndstrytyEvlRt3",
-          "subsiCnsttyIndstrytyEvlRt4",
-          "subsiCnsttyIndstrytyEvlRt5",
-          "subsiCnsttyIndstrytyEvlRt6",
-          "subsiCnsttyIndstrytyEvlRt7",
-          "subsiCnsttyIndstrytyEvlRt8",
-          "brffcBidprcPermsnYn",
-          "cnsttyAccotShreRateList",
-          "cnstrtnAbltyEvlAmtList",
-          "dsgntCmptYn",
-          "mainCnsttyCnstwkPrearngAmt",
-          "incntvRgnNm1",
-          "incntvRgnNm2",
-          "incntvRgnNm3",
-          "opengPlce",
-          "subsiCnsttyNm8",
-          "subsiCnsttyNm9",
-          "subsiCnsttyNm5",
-          "subsiCnsttyNm6",
-          "subsiCnsttyNm7",
-          "subsiCnsttyNm1",
-          "subsiCnsttyNm2",
-          "subsiCnsttyNm3",
-          "subsiCnsttyNm4",
-          "sptDscrptDocUrl4",
-          "sptDscrptDocUrl5",
-          "sptDscrptDocUrl1",
-          "sptDscrptDocUrl2",
-          "sptDscrptDocUrl3",
-          "crdtrNm",
-          "cmmnSpldmdCnum",
-          "untyNtceNo",
-          "bidPrtcptFee",
-          "bidGrntymnyPaymntYn",
-          "bidNtceDtlUrl",
-          "bidNtceUrl",
-          "bidPrtcptFeePaymntYn",
-          "mtltyAdvcPsblYn",
-          "ntceSpecDocUrl1",
-          "pqApplDocRcptDt",
-          "arsltApplDocRcptMthdNm",
-          "govcnstrtnGovsplyMtrlAmt",
-          "sucsfbidMthdCd",
-          "sucsfbidMthdNm",
-          "chgDt",
-          "cnstrtsiteRgnNm",
-          "contrctrcnstrtnGovsplyMtrlAmt",
-          "mtltyAdvcPsblYnCnstwkNm",
-          "VAT",
-          "govsplyAmt",
-          "aplBssCntnts",
-          "indstrytyEvlRt",
-          "mainCnsttyNm",
-          "presmptPrce",
-          "bdgtAmt",
-          "subsiCnsttyIndstrytyEvlRt1",
-          "cmmnSpldmdAgrmntClseDt",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "bidClseDt",
-          "opengDt",
-          "ntceSpecDocUrl2",
-          "ntceSpecDocUrl3",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl5",
-          "ntceSpecDocUrl6",
-          "ntceSpecDocUrl7",
-          "ntceSpecDocUrl8",
-          "ntceSpecDocUrl9",
-          "ntceSpecFileNm6",
-          "ntceSpecFileNm7",
-          "ntceSpecFileNm8",
-          "ntceSpecFileNm9",
-          "ntceSpecFileNm10",
-          "ntceSpecDocUrl10",
-          "ntceSpecFileNm1",
-          "ntceSpecFileNm2",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "ntceSpecFileNm5",
-          "rgstDt",
-          "bfSpecRgstNo",
-          "mainCnsttyPresmptPrce",
-          "orderPlanUntyNo",
-          "sucsfbidLwltRate",
-          "bidNtceDt",
-          "bidNtceNm",
-          "ntceInsttCd",
-          "ntceInsttNm",
-          "dminsttCd",
-          "dminsttNm",
-          "ntceInsttOfclTelNo",
-          "ntceInsttOfclEmailAdrs",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "ntceInsttOfclNm",
-          "exctvNm",
-          "bidQlfctRgstDt",
-          "cmmnSpldmdAgrmntRcptdocMethd",
-          "rsrvtnPrceReMkngMthdNm",
-          "arsltApplDocRcptDt",
-          "jntcontrctDutyRgnNm1",
-          "jntcontrctDutyRgnNm2",
-          "jntcontrctDutyRgnNm3",
-          "rgnDutyJntcontrctRt",
-          "dtlsBidYn",
-          "bidPrtcptLmtYn",
-          "prearngPrceDcsnMthdNm",
-          "totPrdprcNum"
-        ]
-      },
-      "getBidPblancListInfoServc": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "bidGrntymnyPaymntYn",
-          "ntceSpecFileNm9",
-          "ntceSpecFileNm10",
-          "rbidPermsnYn",
-          "drwtPrdprcNum",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
-          "ntceSpecDocUrl3",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "pubPrcrmntLrgClsfcNm",
-          "pubPrcrmntMidClsfcNm",
-          "VAT",
-          "indutyVAT",
-          "chgNtceRsn",
-          "dminsttOfclEmailAdrs",
-          "indstrytyLmtYn",
-          "sucsfbidMthdNm",
-          "chgDt",
-          "sucsfbidMthdCd",
-          "ntceSpecDocUrl7",
-          "ntceSpecDocUrl8",
-          "ntceSpecDocUrl9",
-          "ntceSpecDocUrl10",
-          "purchsObjPrdctList",
-          "bfSpecRgstNo",
-          "infoBizYn",
-          "bidPrtcptLmtYn",
-          "prearngPrceDcsnMthdNm",
-          "totPrdprcNum",
-          "rgnDutyJntcontrctRt",
-          "dtlsBidYn",
-          "tpEvalApplClseDt",
-          "jntcontrctDutyRgnNm1",
-          "jntcontrctDutyRgnNm2",
-          "jntcontrctDutyRgnNm3",
-          "pqApplDocRcptMthdNm",
-          "pqApplDocRcptDt",
-          "bidWgrnteeRcptClseDt",
-          "ntceInsttCd",
-          "pubPrcrmntClsfcNm",
-          "cmmnSpldmdMethdNm",
-          "stdNtceDocUrl",
-          "brffcBidprcPermsnYn",
-          "bidNtceNm",
-          "ntceInsttNm",
-          "dminsttCd",
-          "dminsttNm",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "ntceInsttOfclNm",
-          "ntceInsttOfclTelNo",
-          "ntceInsttOfclEmailAdrs",
-          "exctvNm",
-          "bidQlfctRgstDt",
-          "cmmnSpldmdAgrmntRcptdocMethd",
-          "cmmnSpldmdAgrmntClseDt",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "bidClseDt",
-          "opengDt",
-          "bidPrtcptFee",
-          "crdtrNm",
-          "ppswGnrlSrvceYn",
-          "srvceDivNm",
-          "prdctClsfcLmtYn",
-          "mnfctYn",
-          "untyNtceNo",
-          "cmmnSpldmdMethdCd",
-          "pubPrcrmntClsfcNo",
-          "refNo",
-          "ntceSpecFileNm1",
-          "ntceSpecFileNm2",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl5",
-          "ntceSpecDocUrl6",
-          "dsgntCmptYn",
-          "arsltCmptYn",
-          "tpEvalApplMthdNm",
-          "rbidOpengDt",
-          "dcmtgOprtnPlce",
-          "bidNtceDtlUrl",
-          "bidNtceUrl",
-          "bidPrtcptFeePaymntYn",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "ntceSpecFileNm5",
-          "asignBdgtAmt",
-          "presmptPrce",
-          "opengPlce",
-          "dcmtgOprtnDt",
-          "ntceSpecFileNm6",
-          "ntceSpecFileNm7",
-          "ntceSpecFileNm8",
-          "sucsfbidLwltRate",
-          "rgstDt",
-          "arsltReqstdocRcptDt",
-          "orderPlanUntyNo",
-          "rsrvtnPrceReMkngMthdNm",
-          "arsltApplDocRcptMthdNm",
-          "pqEvalYn",
-          "tpEvalYn",
-          "ntceDscrptYn",
-          "ntceKindNm",
-          "intrbidYn",
-          "bidNtceDt",
-          "reNtceYn",
-          "rgstTyNm"
-        ]
-      },
-      "getBidPblancListInfoFrgcpt": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "dtilPrdctClsfcNoNm",
-          "prdctSpecNm",
-          "ntceSpecDocUrl6",
-          "chgDt",
-          "cmmnSpldmdMethdCd",
-          "dminsttOfclEmailAdrs",
-          "indstrytyLmtYn",
-          "cmmnSpldmdMethdNm",
-          "stdNtceDocUrl",
-          "brffcBidprcPermsnYn",
-          "dsgntCmptYn",
-          "rsrvtnPrceReMkngMthdNm",
-          "arsltApplDocRcptMthdNm",
-          "arsltApplDocRcptDt",
-          "orderPlanUntyNo",
-          "sucsfbidLwltRate",
-          "rgstDt",
-          "bfSpecRgstNo",
-          "sucsfbidMthdCd",
-          "sucsfbidMthdNm",
-          "chgNtceRsn",
-          "rbidOpengDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "reNtceYn",
-          "rgstTyNm",
-          "ntceKindNm",
-          "intrbidYn",
-          "bidNtceDt",
-          "refNo",
-          "bidNtceNm",
-          "ntceInsttCd",
-          "ntceInsttNm",
-          "dminsttCd",
-          "dminsttNm",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "ntceInsttOfclNm",
-          "ntceInsttOfclTelNo",
-          "ntceInsttOfclEmailAdrs",
-          "exctvNm",
-          "ntceSpecDocUrl7",
-          "bidQlfctRgstDt",
-          "cmmnSpldmdAgrmntRcptdocMethd",
-          "cmmnSpldmdAgrmntClseDt",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "bidClseDt",
-          "opengDt",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl3",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl5",
-          "ntceSpecDocUrl8",
-          "ntceSpecDocUrl9",
-          "ntceSpecDocUrl10",
-          "ntceSpecFileNm1",
-          "ntceSpecFileNm2",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "ntceSpecFileNm5",
-          "ntceSpecFileNm6",
-          "ntceSpecDocUrl2",
-          "ntceSpecFileNm7",
-          "ntceSpecFileNm8",
-          "ntceSpecFileNm9",
-          "ntceSpecFileNm10",
-          "rbidPermsnYn",
-          "prdctClsfcLmtYn",
-          "mnfctYn",
-          "prearngPrceDcsnMthdNm",
-          "totPrdprcNum",
-          "drwtPrdprcNum",
-          "asignBdgtAmt",
-          "presmptPrce",
-          "opengPlce",
-          "bidNtceDtlUrl",
-          "bidNtceUrl",
-          "bidPrtcptFeePaymntYn",
-          "bidPrtcptFee",
-          "bidGrntymnyPaymntYn",
-          "crdtrNm",
-          "prdctSno",
-          "dtilPrdctClsfcNo",
-          "prdctQty",
-          "prdctUnit",
-          "prdctUprc",
-          "dlvrTmlmtDt",
-          "dlvrDaynum",
-          "dlvryCndtnNm",
-          "purchsObjPrdctList",
-          "untyNtceNo",
-          "bidWgrnteeRcptClseDt"
-        ]
-      },
-      "getBidPblancListInfoThng": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "ntceSpecDocUrl5",
-          "intrbidYn",
-          "ntceSpecDocUrl7",
-          "bidGrntymnyPaymntYn",
-          "crdtrNm",
-          "dtilPrdctClsfcNo",
-          "dtilPrdctClsfcNoNm",
-          "prdctSpecNm",
-          "prdctQty",
-          "prdctUnit",
-          "prdctUprc",
-          "dlvrTmlmtDt",
-          "dlvrDaynum",
-          "dlvryCndtnNm",
-          "purchsObjPrdctList",
-          "untyNtceNo",
-          "cmmnSpldmdMethdCd",
-          "cmmnSpldmdMethdNm",
-          "stdNtceDocUrl",
-          "brffcBidprcPermsnYn",
-          "dsgntCmptYn",
-          "rsrvtnPrceReMkngMthdNm",
-          "arsltApplDocRcptMthdNm",
-          "arsltApplDocRcptDt",
-          "orderPlanUntyNo",
-          "sucsfbidLwltRate",
-          "ntceSpecDocUrl9",
-          "ntceSpecDocUrl10",
-          "ntceSpecFileNm1",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "ntceInsttOfclNm",
-          "ntceInsttOfclTelNo",
-          "ntceInsttOfclEmailAdrs",
-          "exctvNm",
-          "bidQlfctRgstDt",
-          "cmmnSpldmdAgrmntRcptdocMethd",
-          "cmmnSpldmdAgrmntClseDt",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "bidClseDt",
-          "opengDt",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
-          "ntceSpecDocUrl6",
-          "rgstDt",
-          "dminsttCd",
-          "dminsttNm",
-          "ntceInsttCd",
-          "ntceInsttNm",
-          "chgNtceRsn",
-          "rbidOpengDt",
-          "VAT",
-          "bfSpecRgstNo",
-          "infoBizYn",
-          "sucsfbidMthdCd",
-          "sucsfbidMthdNm",
-          "chgDt",
-          "dminsttOfclEmailAdrs",
-          "indstrytyLmtYn",
-          "ntceSpecFileNm2",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "ntceSpecFileNm5",
-          "ntceSpecFileNm6",
-          "ntceSpecFileNm7",
-          "ntceSpecFileNm8",
-          "ntceSpecFileNm9",
-          "ntceSpecFileNm10",
-          "rbidPermsnYn",
-          "prdctClsfcLmtYn",
-          "mnfctYn",
-          "prearngPrceDcsnMthdNm",
-          "totPrdprcNum",
-          "drwtPrdprcNum",
-          "asignBdgtAmt",
-          "presmptPrce",
-          "opengPlce",
-          "bidNtceDtlUrl",
-          "bidNtceUrl",
-          "bidPrtcptFeePaymntYn",
-          "bidPrtcptFee",
-          "ntceSpecDocUrl3",
-          "ntceSpecDocUrl4",
-          "bidNtceDt",
-          "reNtceYn",
-          "rgstTyNm",
-          "ntceKindNm",
-          "bidNtceNm",
-          "indutyVAT",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "ntceSpecDocUrl8",
-          "refNo",
-          "bidWgrnteeRcptClseDt"
-        ]
-      },
-      "getBidPblancListInfoThngBsisAmount": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "usefulAmt",
-          "inptDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "bidClsfcNo",
-          "bidNtceNm",
-          "bssamt",
-          "bssamtOpenDt",
-          "rsrvtnPrceRngBgnRate",
-          "rsrvtnPrceRngEndRate",
-          "evlBssAmt",
-          "dfcltydgrCfcnt",
-          "etcGnrlexpnsBssRate",
-          "gnrlMngcstBssRate",
-          "prftBssRate",
-          "lbrcstBssRate",
-          "industSftyHelthMngcst",
-          "rtrfundNon",
-          "envCnsrvcst",
-          "scontrctPayprcePayGrntyFee",
-          "mrfnHealthInsrprm",
-          "npnInsrprm",
-          "rmrk1",
-          "rmrk2"
-        ]
-      },
-      "getBidPblancListInfoEtcPPSSrch": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "presmptPrceBgn": {
-            "required": false
-          },
-          "presmptPrceEnd": {
-            "required": false
-          },
-          "bidClseExcpYn": {
-            "required": false
-          },
-          "bidNtceNm": {
-            "required": false
-          },
-          "refNo": {
-            "required": false
-          },
-          "ntceInsttCd": {
-            "required": false
-          },
-          "ntceInsttNm": {
-            "required": false
-          },
-          "dminsttNm": {
-            "required": false
-          }
-        },
-        "fields": [
-          "rgstDt",
-          "cmmnSpldmdYn",
-          "rmrkCntnts",
-          "bidPrtcptFeePaymntYn",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "rgstTyNm",
-          "ntceKindNm",
-          "bidNtceDt",
-          "bidNtceNm",
-          "refNo",
-          "ntceInsttCd",
-          "ntceInsttNm",
-          "dminsttNm",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "bidBeginDt",
-          "bidClseDt",
-          "opengDt",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
-          "ntceSpecDocUrl3",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl5",
-          "ntceSpecFileNm1",
-          "ntceSpecFileNm2",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "ntceSpecFileNm5",
-          "rbidPermsnYn",
-          "presmptPrce",
-          "opengPlce",
-          "bidNtceDtlUrl",
-          "bidNtceUrl",
-          "bidPrtcptFee",
-          "untyNtceNo",
-          "bidQlfctRgstCntnts",
-          "sucsfbidMthdNm",
-          "bidGrntymnyPaymntObjYn"
-        ]
-      },
-      "getBidPblancListPPIFnlRfpIssAtchFileInfo": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          }
-        },
-        "fields": [
-          "atchFileNm",
-          "atchFileUrl",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "issDt",
-          "bsnsDivNm",
-          "atchSno",
-          "atchDocDivNm"
-        ]
-      },
-      "getBidPblancListBidPrceCalclAInfo": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "ntceNticeDt",
-          "bidPrceCalclAOpenDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "sftyMngcst",
-          "sftyChckMngcst",
-          "rtrfundNon",
-          "mrfnHealthInsrprm",
-          "npnInsrprm",
-          "odsnLngtrmrcprInsrprm",
-          "qltyMngcst",
-          "qltyMngcstAObjYn",
-          "prearngPrceDcsnMthdNm"
-        ]
-      },
       "getBidPblancListEvaluationIndstrytyMfrcInfo": {
         "parameters": {
           "pageNo": {
@@ -801,7 +71,261 @@
           "presmptPrce"
         ]
       },
-      "getBidPblancListInfoEtc": {
+      "getBidPblancListInfoCnstwkPPSSrch02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "type": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNm": {
+            "required": false
+          },
+          "ntceInsttCd": {
+            "required": false
+          },
+          "ntceInsttNm": {
+            "required": false
+          },
+          "dminsttCd": {
+            "required": false
+          },
+          "dminsttNm": {
+            "required": false
+          },
+          "refNo": {
+            "required": false
+          },
+          "prtcptLmtRgnCd": {
+            "required": false
+          },
+          "prtcptLmtRgnNm": {
+            "required": false
+          },
+          "indstrytyCd": {
+            "required": false
+          },
+          "indstrytyNm": {
+            "required": false
+          },
+          "presmptPrceBgn": {
+            "required": false
+          },
+          "presmptPrceEnd": {
+            "required": false
+          },
+          "prcrmntReqNo": {
+            "required": false
+          },
+          "bidClseExcpYn": {
+            "required": false
+          },
+          "intrntnlDivCd": {
+            "required": false
+          }
+        },
+        "fields": [
+          "bidPrtcptFeePaymntYn",
+          "cmmnSpldmdCorpRgnLmtYn",
+          "bidClseDt",
+          "pqEvalYn",
+          "ntceDscrptYn",
+          "rsrvtnPrceReMkngMthdNm",
+          "cmmnSpldmdCnum",
+          "bidWgrnteeRcptClseDt",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "reNtceYn",
+          "rgstTyNm",
+          "ntceKindNm",
+          "intrbidYn",
+          "bidNtceDt",
+          "ntceSpecFileNm2",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "ntceSpecFileNm5",
+          "ntceSpecFileNm6",
+          "ntceSpecFileNm7",
+          "rbidPermsnYn",
+          "pqApplDocRcptMthdNm",
+          "sucsfbidMthdAppStd",
+          "befBidBbancNo",
+          "rgnLmtBidLocplcJdgmBssNm",
+          "rgnLmtBidLocplcJdgmBssCd",
+          "govsplyAmt",
+          "aplBssCntnts",
+          "indstrytyEvlRt",
+          "ntceSpecDocUrl7",
+          "ntceSpecDocUrl8",
+          "ntceSpecDocUrl9",
+          "ntceSpecDocUrl10",
+          "ntceSpecFileNm1",
+          "bfSpecRgstNo",
+          "chgDt",
+          "ntceSpecDocUrl3",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl5",
+          "ntceSpecFileNm8",
+          "ntceSpecFileNm9",
+          "ntceSpecFileNm10",
+          "refNo",
+          "crdtrNm",
+          "mainCnsttyPresmptPrce",
+          "orderPlanUntyNo",
+          "arsltCmptYn",
+          "dminsttCd",
+          "dminsttNm",
+          "subsiCnsttyNm1",
+          "subsiCnsttyNm2",
+          "sptDscrptDocUrl1",
+          "subsiCnsttyNm7",
+          "sptDscrptDocUrl2",
+          "sptDscrptDocUrl3",
+          "subsiCnsttyNm3",
+          "bidBeginDt",
+          "subsiCnsttyNm4",
+          "subsiCnsttyNm5",
+          "subsiCnsttyNm6",
+          "cnstrtsiteRgnNm",
+          "indstrytyLmtYn",
+          "d2bMngRgnLmtYn",
+          "rbidOpengDt",
+          "subsiCnsttyIndstrytyEvlRt1",
+          "ntceInsttCd",
+          "sptDscrptDocUrl4",
+          "sptDscrptDocUrl5",
+          "rgnDutyJntcontrctYn",
+          "chgNtceRsn",
+          "bidNtceNm",
+          "ciblAplYn",
+          "mtltyAdvcPsblYn",
+          "cnstrtnAbltyEvlAmtList",
+          "dsgntCmptYn",
+          "brffcBidprcPermsnYn",
+          "cnsttyAccotShreRateList",
+          "stdNtceDocUrl",
+          "cmmnSpldmdMethdCd",
+          "subsiCnsttyIndstrytyEvlRt9",
+          "subsiCnsttyIndstrytyEvlRt8",
+          "subsiCnsttyIndstrytyEvlRt5",
+          "subsiCnsttyIndstrytyEvlRt6",
+          "subsiCnsttyIndstrytyEvlRt7",
+          "subsiCnsttyIndstrytyEvlRt2",
+          "subsiCnsttyIndstrytyEvlRt3",
+          "subsiCnsttyIndstrytyEvlRt4",
+          "subsiCnsttyNm8",
+          "subsiCnsttyNm9",
+          "cmmnSpldmdMethdNm",
+          "ntceSpecDocUrl6",
+          "opengDt",
+          "ntceSpecDocUrl1",
+          "ntceSpecDocUrl2",
+          "bdgtAmt",
+          "prearngPrceDcsnMthdNm",
+          "totPrdprcNum",
+          "rgstDt",
+          "sucsfbidMthdCd",
+          "sucsfbidMthdNm",
+          "bidQlfctRgstDt",
+          "cmmnSpldmdAgrmntRcptdocMethd",
+          "cmmnSpldmdAgrmntClseDt",
+          "ntceInsttOfclTelNo",
+          "ntceInsttOfclEmailAdrs",
+          "exctvNm",
+          "presmptPrce",
+          "bidPrtcptFee",
+          "bidGrntymnyPaymntYn",
+          "mtltyAdvcPsblYnCnstwkNm",
+          "indutyVAT",
+          "indstrytyMfrcFldEvlYn",
+          "untyNtceNo",
+          "ntceInsttNm",
+          "drwtPrdprcNum",
+          "bidMethdNm",
+          "pqApplDocRcptDt",
+          "arsltApplDocRcptMthdNm",
+          "arsltApplDocRcptDt",
+          "jntcontrctDutyRgnNm1",
+          "jntcontrctDutyRgnNm2",
+          "jntcontrctDutyRgnNm3",
+          "rgnDutyJntcontrctRt",
+          "dtlsBidYn",
+          "bidPrtcptLmtYn",
+          "mainCnsttyNm",
+          "mainCnsttyCnstwkPrearngAmt",
+          "incntvRgnNm1",
+          "dminsttOfclEmailAdrs",
+          "cntrctCnclsMthdNm",
+          "ntceInsttOfclNm",
+          "sucsfbidLwltRate",
+          "incntvRgnNm2",
+          "incntvRgnNm3",
+          "incntvRgnNm4",
+          "opengPlce",
+          "dcmtgOprtnDt",
+          "dcmtgOprtnPlce",
+          "contrctrcnstrtnGovsplyMtrlAmt",
+          "govcnstrtnGovsplyMtrlAmt",
+          "bidNtceDtlUrl",
+          "bidNtceUrl",
+          "VAT"
+        ]
+      },
+      "getBidPblancSubsiCnsttyIndstrytyListInfo02": {
+        "parameters": {
+          "numOfRows": {
+            "required": true
+          },
+          "pageNo": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": false
+          }
+        },
+        "fields": [
+          "bidNtceNo",
+          "bidNtceOrd",
+          "ntceNticeDt",
+          "sno",
+          "subsiCnsttyCd",
+          "subsiCnsttyNm",
+          "subsiCnsttyIndstrytyEvlRt"
+        ],
+        "number_lookup_required": [
+          "bidNtceNo",
+          "bidNtceOrd"
+        ]
+      },
+      "getBidPblancListInfoServc02": {
         "parameters": {
           "pageNo": {
             "required": true
@@ -826,306 +350,375 @@
           }
         },
         "fields": [
-          "rmrkCntnts",
-          "bidQlfctRgstCntnts",
-          "sucsfbidMthdNm",
-          "untyNtceNo",
+          "ntceInsttOfclTelNo",
+          "dminsttCd",
+          "dminsttNm",
+          "brffcBidprcPermsnYn",
+          "bidNtceNm",
+          "ntceInsttNm",
+          "pubPrcrmntClsfcNm",
+          "cmmnSpldmdMethdNm",
+          "stdNtceDocUrl",
           "bidNtceNo",
           "bidNtceOrd",
+          "ntceInsttCd",
+          "sucsfbidMthdCd",
+          "ntceSpecFileNm5",
+          "ntceSpecDocUrl3",
+          "bidPrceEvlRt",
+          "ntceSpecDocUrl8",
+          "ntceSpecDocUrl9",
+          "ntceSpecDocUrl10",
+          "purchsObjPrdctList",
+          "bfSpecRgstNo",
+          "infoBizYn",
+          "bidPrtcptLmtYn",
+          "prearngPrceDcsnMthdNm",
+          "totPrdprcNum",
+          "rgnDutyJntcontrctRt",
+          "dtlsBidYn",
+          "tpEvalApplClseDt",
+          "jntcontrctDutyRgnNm1",
+          "jntcontrctDutyRgnNm2",
+          "jntcontrctDutyRgnNm3",
+          "pqApplDocRcptMthdNm",
+          "pqApplDocRcptDt",
+          "befBidBbancNo",
+          "rgnLmtBidLocplcJdgmBssCd",
+          "rgnLmtBidLocplcJdgmBssNm",
+          "bidWgrnteeRcptClseDt",
+          "ntceInsttOfclEmailAdrs",
+          "exctvNm",
+          "bidQlfctRgstDt",
+          "cmmnSpldmdAgrmntRcptdocMethd",
+          "cmmnSpldmdAgrmntClseDt",
+          "cmmnSpldmdCorpRgnLmtYn",
+          "bidBeginDt",
+          "bidClseDt",
+          "opengDt",
+          "bidPrtcptFee",
+          "crdtrNm",
+          "ppswGnrlSrvceYn",
+          "srvceDivNm",
+          "prdctClsfcLmtYn",
+          "mnfctYn",
+          "untyNtceNo",
+          "cmmnSpldmdMethdCd",
+          "pubPrcrmntClsfcNo",
+          "refNo",
+          "ntceSpecFileNm1",
+          "ntceSpecFileNm2",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl5",
+          "ntceSpecDocUrl6",
+          "dsgntCmptYn",
+          "arsltCmptYn",
+          "tpEvalApplMthdNm",
+          "rbidOpengDt",
+          "dcmtgOprtnPlce",
+          "bidNtceDtlUrl",
+          "ntceSpecDocUrl2",
+          "bidNtceUrl",
+          "bidPrtcptFeePaymntYn",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "asignBdgtAmt",
+          "presmptPrce",
+          "opengPlce",
+          "dcmtgOprtnDt",
+          "ntceSpecFileNm6",
+          "ntceSpecFileNm7",
+          "ntceSpecFileNm8",
+          "sucsfbidLwltRate",
+          "rgstDt",
+          "arsltReqstdocRcptDt",
+          "orderPlanUntyNo",
+          "rsrvtnPrceReMkngMthdNm",
+          "arsltApplDocRcptMthdNm",
+          "pqEvalYn",
+          "tpEvalYn",
+          "ntceDscrptYn",
+          "ntceKindNm",
+          "intrbidYn",
+          "bidNtceDt",
+          "reNtceYn",
+          "rgstTyNm",
+          "pubPrcrmntLrgClsfcNm",
+          "pubPrcrmntMidClsfcNm",
+          "VAT",
+          "indutyVAT",
+          "chgNtceRsn",
+          "dminsttOfclEmailAdrs",
+          "indstrytyLmtYn",
+          "sucsfbidMthdNm",
+          "chgDt",
+          "ntceSpecDocUrl7",
+          "bidGrntymnyPaymntYn",
+          "ntceSpecFileNm9",
+          "ntceSpecFileNm10",
+          "rbidPermsnYn",
+          "drwtPrdprcNum",
+          "ntceSpecDocUrl1",
+          "sucsfbidMthdAppStd",
+          "techAbltEvlRt",
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "ntceInsttOfclNm"
+        ]
+      },
+      "getBidPblancListInfoFrgcpt02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "rbidPermsnYn",
+          "rsrvtnPrceReMkngMthdNm",
+          "bidPrtcptFee",
+          "bidGrntymnyPaymntYn",
+          "crdtrNm",
+          "prdctSno",
+          "dtilPrdctClsfcNo",
+          "prdctQty",
+          "prdctUnit",
+          "prdctUprc",
+          "dlvrTmlmtDt",
+          "dlvrDaynum",
+          "dlvryCndtnNm",
+          "purchsObjPrdctList",
+          "untyNtceNo",
+          "rgstDt",
+          "bfSpecRgstNo",
+          "sucsfbidMthdCd",
+          "sucsfbidMthdNm",
+          "chgNtceRsn",
+          "rbidOpengDt",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "reNtceYn",
           "rgstTyNm",
           "ntceKindNm",
+          "intrbidYn",
           "bidNtceDt",
           "refNo",
           "bidNtceNm",
           "ntceInsttCd",
           "ntceInsttNm",
+          "dminsttCd",
           "dminsttNm",
           "bidMethdNm",
           "cntrctCnclsMthdNm",
+          "ntceInsttOfclNm",
+          "ntceInsttOfclTelNo",
+          "ntceInsttOfclEmailAdrs",
+          "exctvNm",
+          "ntceSpecDocUrl7",
+          "bidQlfctRgstDt",
+          "cmmnSpldmdAgrmntRcptdocMethd",
+          "cmmnSpldmdAgrmntClseDt",
+          "cmmnSpldmdCorpRgnLmtYn",
           "bidBeginDt",
           "bidClseDt",
           "opengDt",
           "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
           "ntceSpecDocUrl3",
           "ntceSpecDocUrl4",
           "ntceSpecDocUrl5",
+          "ntceSpecDocUrl8",
+          "ntceSpecDocUrl9",
+          "ntceSpecDocUrl10",
           "ntceSpecFileNm1",
           "ntceSpecFileNm2",
           "ntceSpecFileNm3",
           "ntceSpecFileNm4",
           "ntceSpecFileNm5",
-          "rbidPermsnYn",
+          "ntceSpecFileNm6",
+          "ntceSpecDocUrl2",
+          "ntceSpecFileNm7",
+          "ntceSpecFileNm8",
+          "ntceSpecFileNm9",
+          "ntceSpecFileNm10",
+          "prdctClsfcLmtYn",
+          "drwtPrdprcNum",
+          "asignBdgtAmt",
           "presmptPrce",
           "opengPlce",
           "bidNtceDtlUrl",
           "bidNtceUrl",
-          "bidPrtcptFee",
+          "dsgntCmptYn",
+          "sucsfbidMthdAppStd",
+          "techAbltEvlRt",
+          "bidPrceEvlRt",
+          "befBidBbancNo",
+          "prearngPrceDcsnMthdNm",
+          "totPrdprcNum",
+          "mnfctYn",
+          "bidWgrnteeRcptClseDt",
           "bidPrtcptFeePaymntYn",
-          "cmmnSpldmdYn",
+          "dtilPrdctClsfcNoNm",
+          "prdctSpecNm",
+          "ntceSpecDocUrl6",
+          "chgDt",
+          "cmmnSpldmdMethdCd",
+          "dminsttOfclEmailAdrs",
+          "indstrytyLmtYn",
+          "cmmnSpldmdMethdNm",
+          "stdNtceDocUrl",
+          "brffcBidprcPermsnYn",
+          "arsltApplDocRcptMthdNm",
+          "arsltApplDocRcptDt",
+          "orderPlanUntyNo",
+          "sucsfbidLwltRate"
+        ]
+      },
+      "getBidPblancListInfoThng02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "ntceSpecDocUrl7",
+          "ntceSpecDocUrl1",
+          "ntceSpecDocUrl2",
+          "ntceSpecDocUrl6",
           "rgstDt",
-          "bidGrntymnyPaymntObjYn"
-        ]
-      },
-      "getBidPblancListInfoEorderAtchFileInfo": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "eorderDocDivNm",
-          "eorderAtchFileNm",
-          "eorderAtchFileUrl",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "atchSno"
-        ]
-      },
-      "getBidPblancListInfoFrgcptPurchsObjPrdct": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          },
-          "bidNtceOrd": {
-            "required": false
-          }
-        },
-        "fields": [
-          "dlvryCndtnNm",
-          "ntceNticeDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "bidClsfcNo",
-          "prdctSno",
+          "indstrytyLmtYn",
+          "ntceSpecFileNm2",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "ntceSpecFileNm5",
+          "ntceSpecFileNm6",
+          "ntceSpecFileNm7",
+          "ntceSpecFileNm8",
+          "bidWgrnteeRcptClseDt",
           "dminsttCd",
-          "dminsttNm",
-          "prdctClsfcNo",
-          "prdctClsfcNoNm",
+          "ntceSpecDocUrl5",
+          "intrbidYn",
+          "chgDt",
+          "dminsttOfclEmailAdrs",
+          "techAbltEvlRt",
+          "bidPrceEvlRt",
+          "sucsfbidMthdAppStd",
+          "befBidBbancNo",
+          "rgnLmtBidLocplcJdgmBssCd",
+          "rgnLmtBidLocplcJdgmBssNm",
+          "bidGrntymnyPaymntYn",
+          "crdtrNm",
           "dtilPrdctClsfcNo",
           "dtilPrdctClsfcNoNm",
           "prdctSpecNm",
-          "qty",
-          "unit",
-          "uprc",
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "ntceInsttOfclNm",
+          "ntceInsttOfclTelNo",
+          "ntceInsttOfclEmailAdrs",
+          "exctvNm",
+          "bidQlfctRgstDt",
+          "cmmnSpldmdAgrmntRcptdocMethd",
+          "cmmnSpldmdAgrmntClseDt",
+          "cmmnSpldmdCorpRgnLmtYn",
+          "bidBeginDt",
+          "bidClseDt",
+          "opengDt",
+          "ntceSpecFileNm9",
+          "ntceSpecFileNm10",
+          "rbidPermsnYn",
+          "prdctClsfcLmtYn",
+          "mnfctYn",
+          "prearngPrceDcsnMthdNm",
+          "totPrdprcNum",
+          "drwtPrdprcNum",
+          "asignBdgtAmt",
+          "presmptPrce",
+          "opengPlce",
+          "bidNtceDtlUrl",
+          "prdctQty",
+          "prdctUnit",
+          "prdctUprc",
           "dlvrTmlmtDt",
           "dlvrDaynum",
-          "dlvrPlce",
-          "asignAmt",
-          "asignAmtCrncy",
-          "hskNo"
-        ]
-      },
-      "getBidPblancListInfoServcPurchsObjPrdct": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          },
-          "bidNtceOrd": {
-            "required": false
-          },
-          "type": {
-            "required": false
-          }
-        },
-        "fields": [
           "dlvryCndtnNm",
-          "ntceNticeDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "bidClsfcNo",
-          "prdctSno",
-          "dminsttCd",
+          "purchsObjPrdctList",
+          "untyNtceNo",
+          "cmmnSpldmdMethdCd",
+          "cmmnSpldmdMethdNm",
+          "stdNtceDocUrl",
+          "brffcBidprcPermsnYn",
+          "dsgntCmptYn",
+          "rsrvtnPrceReMkngMthdNm",
+          "arsltApplDocRcptMthdNm",
+          "arsltApplDocRcptDt",
+          "orderPlanUntyNo",
+          "sucsfbidLwltRate",
+          "ntceSpecDocUrl9",
+          "ntceSpecDocUrl10",
+          "ntceSpecFileNm1",
+          "bidNtceUrl",
+          "bidPrtcptFeePaymntYn",
+          "bidPrtcptFee",
+          "ntceSpecDocUrl3",
+          "ntceSpecDocUrl4",
+          "bidNtceDt",
+          "reNtceYn",
+          "rgstTyNm",
+          "ntceKindNm",
+          "bidNtceNm",
           "dminsttNm",
-          "prdctClsfcNo",
-          "prdctClsfcNoNm",
-          "dtilPrdctClsfcNo",
-          "dtilPrdctClsfcNoNm",
-          "prdctSpecNm",
-          "qty",
-          "unit",
-          "uprc",
-          "dlvrTmlmtDt",
-          "dlvrDaynum",
-          "dlvrPlce"
-        ]
-      },
-      "getBidPblancListInfoThngPurchsObjPrdct": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          },
-          "bidNtceOrd": {
-            "required": false
-          },
-          "type": {
-            "required": false
-          }
-        },
-        "fields": [
-          "dlvryCndtnNm",
-          "ntceNticeDt",
+          "ntceInsttCd",
+          "ntceInsttNm",
+          "chgNtceRsn",
+          "rbidOpengDt",
+          "VAT",
+          "bfSpecRgstNo",
+          "infoBizYn",
+          "sucsfbidMthdCd",
+          "sucsfbidMthdNm",
           "bidNtceNo",
           "bidNtceOrd",
-          "bidClsfcNo",
-          "prdctSno",
-          "dminsttCd",
-          "dminsttNm",
-          "prdctClsfcNo",
-          "prdctClsfcNoNm",
-          "dtilPrdctClsfcNo",
-          "dtilPrdctClsfcNoNm",
-          "prdctSpecNm",
-          "qty",
-          "unit",
-          "uprc",
-          "dlvrTmlmtDt",
-          "dlvrDaynum",
-          "dlvrPlce"
+          "ntceSpecDocUrl8",
+          "refNo",
+          "indutyVAT"
         ]
       },
-      "getBidPblancListInfoPrtcptPsblRgn": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          },
-          "bidNtceOrd": {
-            "required": true
-          }
-        },
-        "fields": [
-          "rgstDt",
-          "bsnsDivNm",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "lmtSno",
-          "prtcptPsblRgnNm"
-        ]
-      },
-      "getBidPblancListInfoLicenseLimit": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          },
-          "bidNtceOrd": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          }
-        },
-        "fields": [
-          "rgstDt",
-          "bsnsDivNm",
-          "indstrytyMfrcFldList",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "lmtGrpNo",
-          "lmtSno",
-          "lcnsLmtNm",
-          "permsnIndstrytyList"
-        ]
-      },
-      "getBidPblancListInfoCnstwkBsisAmount": {
+      "getBidPblancListInfoCnstwkBsisAmount02": {
         "parameters": {
           "pageNo": {
             "required": true
@@ -1150,11 +743,6 @@
           }
         },
         "fields": [
-          "bssAmtPurcnstcst",
-          "qltyMngcst",
-          "qltyMngcstAObjYn",
-          "bidNtceNo",
-          "bidNtceOrd",
           "bidClsfcNo",
           "bidNtceNm",
           "bssamt",
@@ -1179,180 +767,59 @@
           "inptDt",
           "sftyMngcst",
           "sftyChckMngcst",
-          "bidPrceCalclAYn"
-        ]
-      },
-      "getBidPblancListInfoThngPPSSrch": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "type": {
-            "required": false
-          },
-          "bidNtceNm": {
-            "required": false
-          },
-          "ntceInsttCd": {
-            "required": false
-          },
-          "ntceInsttNm": {
-            "required": false
-          },
-          "dminsttCd": {
-            "required": false
-          },
-          "dminsttNm": {
-            "required": false
-          },
-          "refNo": {
-            "required": false
-          },
-          "prtcptLmtRgnCd": {
-            "required": false
-          },
-          "prtcptLmtRgnNm": {
-            "required": false
-          },
-          "indstrytyCd": {
-            "required": false
-          },
-          "indstrytyNm": {
-            "required": false
-          },
-          "presmptPrceBgn": {
-            "required": false
-          },
-          "presmptPrceEnd": {
-            "required": false
-          },
-          "prcrmntReqNo": {
-            "required": false
-          },
-          "bidClseExcpYn": {
-            "required": false
-          },
-          "intrntnlDivCd": {
-            "required": false
-          },
-          "masYn": {
-            "required": false
-          },
-          "dtilPrdctClsfcNo": {
-            "required": false
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          }
-        },
-        "fields": [
-          "infoBizYn",
-          "sucsfbidMthdCd",
-          "prdctSpecNm",
-          "ntceSpecFileNm2",
-          "ntceSpecFileNm1",
-          "bidNtceUrl",
-          "rgstDt",
-          "sucsfbidMthdNm",
-          "chgDt",
-          "dminsttOfclEmailAdrs",
-          "indstrytyLmtYn",
-          "chgNtceRsn",
-          "rbidOpengDt",
-          "VAT",
-          "refNo",
-          "bidNtceNm",
-          "ntceInsttCd",
-          "ntceInsttNm",
-          "dminsttCd",
-          "dminsttNm",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "ntceInsttOfclNm",
-          "ntceInsttOfclTelNo",
-          "ntceInsttOfclEmailAdrs",
-          "exctvNm",
-          "bidQlfctRgstDt",
-          "cmmnSpldmdAgrmntRcptdocMethd",
-          "cmmnSpldmdAgrmntClseDt",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "bidClseDt",
-          "opengDt",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
-          "ntceSpecDocUrl3",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl5",
-          "ntceSpecDocUrl6",
-          "ntceSpecDocUrl7",
-          "ntceSpecDocUrl8",
-          "ntceSpecDocUrl9",
-          "ntceSpecDocUrl10",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "ntceSpecFileNm5",
-          "ntceSpecFileNm6",
-          "ntceSpecFileNm7",
-          "ntceSpecFileNm8",
-          "rbidPermsnYn",
-          "prdctClsfcLmtYn",
-          "mnfctYn",
-          "prearngPrceDcsnMthdNm",
-          "totPrdprcNum",
-          "drwtPrdprcNum",
-          "asignBdgtAmt",
-          "presmptPrce",
-          "opengPlce",
-          "bidNtceDtlUrl",
-          "bidPrtcptFeePaymntYn",
-          "bidPrtcptFee",
-          "bidGrntymnyPaymntYn",
-          "crdtrNm",
-          "dtilPrdctClsfcNo",
-          "dtilPrdctClsfcNoNm",
-          "bfSpecRgstNo",
-          "prdctQty",
-          "prdctUnit",
-          "prdctUprc",
-          "dlvrTmlmtDt",
-          "dlvrDaynum",
-          "dlvryCndtnNm",
-          "purchsObjPrdctList",
-          "untyNtceNo",
-          "cmmnSpldmdMethdCd",
-          "cmmnSpldmdMethdNm",
-          "stdNtceDocUrl",
-          "brffcBidprcPermsnYn",
-          "dsgntCmptYn",
-          "rsrvtnPrceReMkngMthdNm",
-          "arsltApplDocRcptMthdNm",
-          "arsltApplDocRcptDt",
-          "orderPlanUntyNo",
-          "sucsfbidLwltRate",
-          "ntceKindNm",
-          "intrbidYn",
-          "bidNtceDt",
-          "bidNtceOrd",
-          "reNtceYn",
-          "rgstTyNm",
-          "indutyVAT",
-          "ntceSpecFileNm10",
-          "ntceSpecFileNm9",
+          "bidPrceCalclAYn",
+          "bssAmtPurcnstcst",
+          "qltyMngcst",
+          "qltyMngcstAObjYn",
           "bidNtceNo",
-          "bidWgrnteeRcptClseDt"
+          "bidNtceOrd",
+          "smkpAmt",
+          "smkpAmtYn"
         ]
       },
-      "getBidPblancListInfoFrgcptPPSSrch": {
+      "getBidPblancListBidPrceCalclAInfo02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "ntceNticeDt",
+          "bidPrceCalclAOpenDt",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "sftyMngcst",
+          "sftyChckMngcst",
+          "rtrfundNon",
+          "mrfnHealthInsrprm",
+          "npnInsrprm",
+          "odsnLngtrmrcprInsrprm",
+          "qltyMngcst",
+          "qltyMngcstAObjYn",
+          "prearngPrceDcsnMthdNm",
+          "smkpAmt",
+          "smkpAmtYn"
+        ]
+      },
+      "getBidPblancListInfoFrgcptPPSSrch02": {
         "parameters": {
           "pageNo": {
             "required": true
@@ -1425,65 +892,24 @@
           }
         },
         "fields": [
-          "mnfctYn",
-          "prearngPrceDcsnMthdNm",
           "ntceSpecFileNm5",
-          "rgstTyNm",
-          "ntceKindNm",
-          "intrbidYn",
-          "bidNtceDt",
-          "refNo",
-          "bidNtceNm",
-          "ntceInsttCd",
-          "ntceInsttNm",
-          "dminsttCd",
-          "dminsttNm",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "prdctUnit",
-          "prdctUprc",
-          "orderPlanUntyNo",
-          "sucsfbidLwltRate",
-          "rgstDt",
-          "bfSpecRgstNo",
-          "sucsfbidMthdCd",
-          "sucsfbidMthdNm",
-          "chgNtceRsn",
-          "dlvrTmlmtDt",
-          "dlvrDaynum",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl3",
-          "bidClseDt",
-          "opengDt",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
-          "ntceSpecDocUrl5",
-          "ntceSpecDocUrl6",
-          "ntceSpecDocUrl7",
-          "ntceSpecDocUrl8",
-          "ntceSpecDocUrl9",
-          "ntceSpecDocUrl10",
-          "ntceSpecFileNm1",
-          "ntceSpecFileNm2",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "bidNtceOrd",
-          "reNtceYn",
-          "rbidPermsnYn",
-          "chgDt",
-          "dlvryCndtnNm",
-          "purchsObjPrdctList",
-          "untyNtceNo",
+          "dminsttOfclEmailAdrs",
+          "techAbltEvlRt",
+          "bidPrceEvlRt",
+          "sucsfbidMthdAppStd",
+          "cmmnSpldmdAgrmntClseDt",
+          "cmmnSpldmdCorpRgnLmtYn",
+          "bidBeginDt",
           "ntceInsttOfclNm",
           "ntceInsttOfclTelNo",
           "ntceInsttOfclEmailAdrs",
           "exctvNm",
           "bidQlfctRgstDt",
           "cmmnSpldmdAgrmntRcptdocMethd",
-          "cmmnSpldmdAgrmntClseDt",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "dminsttOfclEmailAdrs",
+          "ntceSpecDocUrl2",
+          "ntceSpecDocUrl5",
+          "ntceSpecDocUrl6",
+          "ntceSpecDocUrl7",
           "indstrytyLmtYn",
           "cmmnSpldmdMethdNm",
           "stdNtceDocUrl",
@@ -1505,11 +931,6 @@
           "bidNtceNo",
           "ntceSpecFileNm6",
           "ntceSpecFileNm7",
-          "ntceSpecFileNm8",
-          "ntceSpecFileNm9",
-          "ntceSpecFileNm10",
-          "prdctClsfcLmtYn",
-          "totPrdprcNum",
           "drwtPrdprcNum",
           "asignBdgtAmt",
           "presmptPrce",
@@ -1517,10 +938,60 @@
           "bidNtceDtlUrl",
           "bidNtceUrl",
           "cmmnSpldmdMethdCd",
-          "bidWgrnteeRcptClseDt"
+          "bidWgrnteeRcptClseDt",
+          "prdctClsfcLmtYn",
+          "totPrdprcNum",
+          "ntceSpecFileNm8",
+          "ntceSpecFileNm9",
+          "ntceSpecFileNm10",
+          "ntceSpecDocUrl8",
+          "ntceSpecDocUrl9",
+          "ntceSpecDocUrl10",
+          "ntceSpecFileNm1",
+          "ntceSpecFileNm2",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "bidNtceOrd",
+          "reNtceYn",
+          "rbidPermsnYn",
+          "chgDt",
+          "dlvryCndtnNm",
+          "purchsObjPrdctList",
+          "untyNtceNo",
+          "befBidBbancNo",
+          "mnfctYn",
+          "prearngPrceDcsnMthdNm",
+          "dminsttNm",
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "prdctUnit",
+          "prdctUprc",
+          "orderPlanUntyNo",
+          "sucsfbidLwltRate",
+          "rgstDt",
+          "bfSpecRgstNo",
+          "sucsfbidMthdCd",
+          "sucsfbidMthdNm",
+          "chgNtceRsn",
+          "dlvrTmlmtDt",
+          "dlvrDaynum",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl3",
+          "bidClseDt",
+          "opengDt",
+          "ntceSpecDocUrl1",
+          "ntceInsttNm",
+          "dminsttCd",
+          "rgstTyNm",
+          "ntceKindNm",
+          "intrbidYn",
+          "bidNtceDt",
+          "refNo",
+          "bidNtceNm",
+          "ntceInsttCd"
         ]
       },
-      "getBidPblancListInfoServcPPSSrch": {
+      "getBidPblancListInfoThngPPSSrch02": {
         "parameters": {
           "pageNo": {
             "required": true
@@ -1531,10 +1002,7 @@
           "inqryDiv": {
             "required": true
           },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
+          "type": {
             "required": false
           },
           "bidNtceNm": {
@@ -1580,340 +1048,135 @@
             "required": false
           },
           "intrntnlDivCd": {
+            "required": false
+          },
+          "masYn": {
             "required": false
           },
           "dtilPrdctClsfcNo": {
             "required": false
           },
-          "type": {
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
             "required": false
           }
         },
         "fields": [
-          "ntceKindNm",
-          "brffcBidprcPermsnYn",
-          "presmptPrce",
-          "cmmnSpldmdAgrmntClseDt",
-          "ntceSpecFileNm1",
+          "rgstDt",
+          "sucsfbidMthdNm",
+          "chgDt",
+          "infoBizYn",
+          "sucsfbidMthdCd",
+          "prdctSpecNm",
           "ntceSpecFileNm2",
+          "ntceSpecFileNm1",
+          "bidNtceUrl",
+          "arsltApplDocRcptMthdNm",
+          "arsltApplDocRcptDt",
+          "orderPlanUntyNo",
+          "sucsfbidLwltRate",
+          "ntceKindNm",
+          "bidNtceNo",
+          "bidWgrnteeRcptClseDt",
+          "bidClseDt",
+          "techAbltEvlRt",
+          "bidPrceEvlRt",
+          "sucsfbidMthdAppStd",
+          "rgnLmtBidLocplcJdgmBssCd",
+          "rgnLmtBidLocplcJdgmBssNm",
+          "befBidBbancNo",
+          "indutyVAT",
+          "ntceSpecFileNm10",
+          "ntceSpecFileNm9",
+          "bidNtceDt",
+          "bidNtceOrd",
+          "reNtceYn",
+          "rgstTyNm",
+          "intrbidYn",
+          "opengDt",
+          "cmmnSpldmdAgrmntRcptdocMethd",
+          "cmmnSpldmdAgrmntClseDt",
+          "cmmnSpldmdCorpRgnLmtYn",
+          "bidBeginDt",
+          "ntceSpecDocUrl1",
+          "ntceSpecDocUrl2",
+          "ntceSpecDocUrl3",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl5",
+          "ntceSpecDocUrl6",
+          "ntceSpecDocUrl7",
+          "ntceSpecDocUrl8",
+          "ntceSpecDocUrl9",
+          "ntceSpecDocUrl10",
           "ntceSpecFileNm3",
           "ntceSpecFileNm4",
           "ntceSpecFileNm5",
           "ntceSpecFileNm6",
           "ntceSpecFileNm7",
           "ntceSpecFileNm8",
-          "ntceSpecFileNm9",
-          "ntceSpecFileNm10",
           "rbidPermsnYn",
+          "prdctClsfcLmtYn",
+          "mnfctYn",
           "prearngPrceDcsnMthdNm",
           "totPrdprcNum",
-          "dsgntCmptYn",
-          "chgNtceRsn",
-          "rbidOpengDt",
-          "indutyVAT",
-          "pubPrcrmntLrgClsfcNm",
+          "drwtPrdprcNum",
+          "asignBdgtAmt",
+          "presmptPrce",
           "opengPlce",
-          "dcmtgOprtnDt",
-          "dcmtgOprtnPlce",
           "bidNtceDtlUrl",
-          "bidNtceUrl",
           "bidPrtcptFeePaymntYn",
           "bidPrtcptFee",
           "bidGrntymnyPaymntYn",
           "crdtrNm",
-          "ppswGnrlSrvceYn",
-          "srvceDivNm",
-          "prdctClsfcLmtYn",
-          "mnfctYn",
+          "dtilPrdctClsfcNo",
+          "dtilPrdctClsfcNoNm",
+          "bfSpecRgstNo",
+          "prdctQty",
+          "prdctUnit",
+          "prdctUprc",
+          "dlvrTmlmtDt",
+          "dlvrDaynum",
+          "dlvryCndtnNm",
           "purchsObjPrdctList",
           "untyNtceNo",
           "cmmnSpldmdMethdCd",
-          "stdNtceDocUrl",
-          "VAT",
-          "drwtPrdprcNum",
-          "asignBdgtAmt",
-          "bidPrtcptLmtYn",
-          "exctvNm",
-          "bidQlfctRgstDt",
-          "cmmnSpldmdAgrmntRcptdocMethd",
-          "ntceSpecDocUrl7",
-          "ntceSpecDocUrl8",
-          "ntceSpecDocUrl9",
-          "ntceSpecDocUrl10",
-          "pubPrcrmntMidClsfcNm",
-          "pubPrcrmntClsfcNo",
-          "ntceDscrptYn",
-          "rsrvtnPrceReMkngMthdNm",
-          "sucsfbidMthdCd",
-          "infoBizYn",
-          "chgDt",
-          "arsltCmptYn",
-          "dminsttOfclEmailAdrs",
-          "indstrytyLmtYn",
-          "sucsfbidMthdNm",
-          "cmmnSpldmdMethdNm",
-          "bfSpecRgstNo",
-          "orderPlanUntyNo",
-          "sucsfbidLwltRate",
-          "rgstDt",
-          "arsltApplDocRcptMthdNm",
-          "tpEvalYn",
-          "arsltReqstdocRcptDt",
-          "jntcontrctDutyRgnNm3",
-          "rgnDutyJntcontrctRt",
-          "dtlsBidYn",
-          "tpEvalApplClseDt",
-          "jntcontrctDutyRgnNm1",
-          "jntcontrctDutyRgnNm2",
-          "pqApplDocRcptMthdNm",
-          "pqApplDocRcptDt",
-          "tpEvalApplMthdNm",
-          "pqEvalYn",
-          "pubPrcrmntClsfcNm",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "reNtceYn",
-          "rgstTyNm",
-          "intrbidYn",
-          "bidNtceDt",
-          "refNo",
-          "bidNtceNm",
-          "ntceInsttCd",
-          "ntceInsttNm",
-          "dminsttCd",
-          "dminsttNm",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "ntceInsttOfclNm",
-          "ntceInsttOfclTelNo",
-          "ntceInsttOfclEmailAdrs",
-          "ntceSpecDocUrl3",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl5",
-          "ntceSpecDocUrl6",
-          "opengDt",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "bidClseDt"
-        ]
-      },
-      "getBidPblancListInfoCnstwkPPSSrch": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "type": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "bidNtceNm": {
-            "required": false
-          },
-          "ntceInsttCd": {
-            "required": false
-          },
-          "ntceInsttNm": {
-            "required": false
-          },
-          "dminsttCd": {
-            "required": false
-          },
-          "dminsttNm": {
-            "required": false
-          },
-          "refNo": {
-            "required": false
-          },
-          "prtcptLmtRgnCd": {
-            "required": false
-          },
-          "prtcptLmtRgnNm": {
-            "required": false
-          },
-          "indstrytyCd": {
-            "required": false
-          },
-          "indstrytyNm": {
-            "required": false
-          },
-          "presmptPrceBgn": {
-            "required": false
-          },
-          "presmptPrceEnd": {
-            "required": false
-          },
-          "prcrmntReqNo": {
-            "required": false
-          },
-          "bidClseExcpYn": {
-            "required": false
-          },
-          "intrntnlDivCd": {
-            "required": false
-          }
-        },
-        "fields": [
-          "ntceInsttNm",
-          "drwtPrdprcNum",
-          "bidMethdNm",
-          "cntrctCnclsMthdNm",
-          "ntceInsttOfclNm",
-          "ntceInsttOfclTelNo",
-          "ntceInsttOfclEmailAdrs",
-          "exctvNm",
-          "bidQlfctRgstDt",
-          "cmmnSpldmdAgrmntRcptdocMethd",
-          "cmmnSpldmdAgrmntClseDt",
-          "cmmnSpldmdCorpRgnLmtYn",
-          "bidBeginDt",
-          "bidClseDt",
-          "pqEvalYn",
-          "ntceDscrptYn",
-          "rsrvtnPrceReMkngMthdNm",
-          "cmmnSpldmdCnum",
-          "bidWgrnteeRcptClseDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "reNtceYn",
-          "rgstTyNm",
-          "ntceKindNm",
-          "intrbidYn",
-          "bidNtceDt",
-          "ntceSpecFileNm2",
-          "ntceSpecFileNm3",
-          "ntceSpecFileNm4",
-          "ntceSpecFileNm5",
-          "ntceSpecFileNm6",
-          "ntceSpecFileNm7",
-          "ntceSpecFileNm8",
-          "ntceSpecFileNm9",
-          "ntceSpecFileNm10",
-          "rbidPermsnYn",
-          "pqApplDocRcptMthdNm",
-          "pqApplDocRcptDt",
-          "arsltApplDocRcptMthdNm",
-          "arsltApplDocRcptDt",
-          "jntcontrctDutyRgnNm1",
-          "jntcontrctDutyRgnNm2",
-          "jntcontrctDutyRgnNm3",
-          "rgnDutyJntcontrctRt",
-          "dtlsBidYn",
-          "bidPrtcptLmtYn",
-          "mainCnsttyNm",
-          "mainCnsttyCnstwkPrearngAmt",
-          "incntvRgnNm1",
-          "presmptPrce",
-          "govsplyAmt",
-          "aplBssCntnts",
-          "indstrytyEvlRt",
-          "ntceSpecDocUrl7",
-          "ntceSpecDocUrl8",
-          "ntceSpecDocUrl9",
-          "ntceSpecDocUrl10",
-          "ntceSpecFileNm1",
-          "bfSpecRgstNo",
-          "chgDt",
-          "ntceSpecDocUrl3",
-          "ntceSpecDocUrl4",
-          "ntceSpecDocUrl5",
-          "ntceSpecDocUrl6",
-          "opengDt",
-          "ntceSpecDocUrl1",
-          "ntceSpecDocUrl2",
-          "bdgtAmt",
-          "prearngPrceDcsnMthdNm",
-          "totPrdprcNum",
-          "rgstDt",
-          "sucsfbidMthdCd",
-          "sucsfbidMthdNm",
-          "dminsttOfclEmailAdrs",
-          "indstrytyLmtYn",
-          "d2bMngRgnLmtYn",
-          "rbidOpengDt",
-          "ciblAplYn",
-          "mtltyAdvcPsblYn",
-          "cnstrtsiteRgnNm",
-          "rgnDutyJntcontrctYn",
-          "chgNtceRsn",
-          "bidNtceNm",
-          "ntceInsttCd",
-          "sptDscrptDocUrl4",
-          "sptDscrptDocUrl5",
-          "subsiCnsttyNm1",
-          "subsiCnsttyNm2",
-          "sptDscrptDocUrl1",
-          "sptDscrptDocUrl2",
-          "sptDscrptDocUrl3",
-          "subsiCnsttyNm3",
-          "subsiCnsttyNm4",
-          "subsiCnsttyNm5",
-          "subsiCnsttyNm6",
-          "subsiCnsttyNm7",
-          "subsiCnsttyNm8",
-          "subsiCnsttyNm9",
-          "subsiCnsttyIndstrytyEvlRt1",
-          "subsiCnsttyIndstrytyEvlRt2",
-          "subsiCnsttyIndstrytyEvlRt3",
-          "subsiCnsttyIndstrytyEvlRt4",
-          "subsiCnsttyIndstrytyEvlRt5",
-          "subsiCnsttyIndstrytyEvlRt6",
-          "subsiCnsttyIndstrytyEvlRt7",
-          "subsiCnsttyIndstrytyEvlRt8",
-          "subsiCnsttyIndstrytyEvlRt9",
-          "cmmnSpldmdMethdCd",
           "cmmnSpldmdMethdNm",
           "stdNtceDocUrl",
           "brffcBidprcPermsnYn",
-          "cnsttyAccotShreRateList",
-          "cnstrtnAbltyEvlAmtList",
           "dsgntCmptYn",
-          "arsltCmptYn",
+          "rsrvtnPrceReMkngMthdNm",
+          "ntceInsttOfclNm",
+          "ntceInsttOfclTelNo",
+          "ntceInsttOfclEmailAdrs",
+          "exctvNm",
+          "bidQlfctRgstDt",
+          "rbidOpengDt",
+          "VAT",
+          "refNo",
+          "bidNtceNm",
+          "ntceInsttCd",
+          "ntceInsttNm",
           "dminsttCd",
           "dminsttNm",
-          "refNo",
-          "crdtrNm",
-          "mainCnsttyPresmptPrce",
-          "orderPlanUntyNo",
-          "sucsfbidLwltRate",
-          "incntvRgnNm2",
-          "incntvRgnNm3",
-          "incntvRgnNm4",
-          "opengPlce",
-          "dcmtgOprtnDt",
-          "dcmtgOprtnPlce",
-          "contrctrcnstrtnGovsplyMtrlAmt",
-          "govcnstrtnGovsplyMtrlAmt",
-          "bidNtceDtlUrl",
-          "bidNtceUrl",
-          "bidPrtcptFeePaymntYn",
-          "bidPrtcptFee",
-          "bidGrntymnyPaymntYn",
-          "mtltyAdvcPsblYnCnstwkNm",
-          "indutyVAT",
-          "indstrytyMfrcFldEvlYn",
-          "untyNtceNo"
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "dminsttOfclEmailAdrs",
+          "indstrytyLmtYn",
+          "chgNtceRsn"
         ]
       },
-      "getBidPblancListInfoChgHstryServc": {
+      "getBidPblancListInfoThngBsisAmount02": {
         "parameters": {
           "pageNo": {
             "required": true
           },
           "numOfRows": {
             "required": true
+          },
+          "type": {
+            "required": false
           },
           "inqryDiv": {
             "required": true
@@ -1924,106 +1187,38 @@
           "inqryEndDt": {
             "required": false
           },
-          "type": {
-            "required": false
-          },
           "bidNtceNo": {
             "required": false
           }
         },
         "fields": [
-          "bfchgVal",
-          "afchgVal",
-          "lcnsLmtCdRgstList",
-          "bsnsDivNm",
-          "chgDataDivNm",
-          "chgDt",
+          "industSftyHelthMngcst",
+          "usefulAmt",
+          "inptDt",
           "bidNtceNo",
           "bidNtceOrd",
           "bidClsfcNo",
-          "rbidNo",
-          "chgItemNm"
+          "bidNtceNm",
+          "bssamt",
+          "bssamtOpenDt",
+          "rsrvtnPrceRngBgnRate",
+          "rtrfundNon",
+          "envCnsrvcst",
+          "scontrctPayprcePayGrntyFee",
+          "mrfnHealthInsrprm",
+          "npnInsrprm",
+          "rmrk1",
+          "rmrk2",
+          "rsrvtnPrceRngEndRate",
+          "evlBssAmt",
+          "dfcltydgrCfcnt",
+          "etcGnrlexpnsBssRate",
+          "gnrlMngcstBssRate",
+          "prftBssRate",
+          "lbrcstBssRate"
         ]
       },
-      "getBidPblancListInfoChgHstryCnstwk": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": false
-          },
-          "inqryEndDt": {
-            "required": false
-          },
-          "type": {
-            "required": false
-          },
-          "bidNtceNo": {
-            "required": false
-          }
-        },
-        "fields": [
-          "sucsfbidMthdCd",
-          "sucsfbidMthdNm",
-          "bsnsDivNm",
-          "chgDataDivNm",
-          "chgDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "bidClsfcNo",
-          "rbidNo",
-          "chgItemNm",
-          "bfchgVal",
-          "afchgVal",
-          "lcnsLmtCdRgstList"
-        ]
-      },
-      "getBidPblancListInfoChgHstryThng": {
-        "parameters": {
-          "pageNo": {
-            "required": true
-          },
-          "numOfRows": {
-            "required": true
-          },
-          "inqryDiv": {
-            "required": true
-          },
-          "inqryBgnDt": {
-            "required": true
-          },
-          "inqryEndDt": {
-            "required": true
-          },
-          "bidNtceNo": {
-            "required": false
-          },
-          "type": {
-            "required": false
-          }
-        },
-        "fields": [
-          "bfchgVal",
-          "afchgVal",
-          "lcnsLmtCdRgstList",
-          "bsnsDivNm",
-          "chgDataDivNm",
-          "chgDt",
-          "bidNtceNo",
-          "bidNtceOrd",
-          "bidClsfcNo",
-          "rbidNo",
-          "chgItemNm"
-        ]
-      },
-      "getBidPblancListInfoServcBsisAmount": {
+      "getBidPblancListInfoServcBsisAmount02": {
         "parameters": {
           "pageNo": {
             "required": true
@@ -2074,6 +1269,1072 @@
           "rmrk2",
           "odsnLngtrmrcprInsrprm",
           "usefulAmt"
+        ]
+      },
+      "getBidPblancListInfoChgHstryThng02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": true
+          },
+          "inqryEndDt": {
+            "required": true
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          }
+        },
+        "fields": [
+          "chgItemNm",
+          "bfchgVal",
+          "afchgVal",
+          "lcnsLmtCdRgstList",
+          "bsnsDivNm",
+          "chgDataDivNm",
+          "chgDt",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "bidClsfcNo",
+          "rbidNo"
+        ]
+      },
+      "getBidPblancListInfoChgHstryCnstwk02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "rbidNo",
+          "afchgVal",
+          "bfchgVal",
+          "bidClsfcNo",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "bsnsDivNm",
+          "chgDataDivNm",
+          "chgDt",
+          "chgItemNm",
+          "lcnsLmtCdRgstList"
+        ]
+      },
+      "getBidPblancListInfoChgHstryServc02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "bidClsfcNo",
+          "rbidNo",
+          "chgItemNm",
+          "bfchgVal",
+          "afchgVal",
+          "lcnsLmtCdRgstList",
+          "bsnsDivNm",
+          "chgDataDivNm",
+          "chgDt",
+          "bidNtceNo",
+          "bidNtceOrd"
+        ]
+      },
+      "getBidPblancListInfoLicenseLimit02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          }
+        },
+        "fields": [
+          "rgstDt",
+          "bsnsDivNm",
+          "indstrytyMfrcFldList",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "lmtGrpNo",
+          "lmtSno",
+          "lcnsLmtNm",
+          "permsnIndstrytyList"
+        ]
+      },
+      "getBidPblancListInfoPrtcptPsblRgn02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": true
+          }
+        },
+        "fields": [
+          "prtcptPsblRgnNm",
+          "rgstDt",
+          "bsnsDivNm",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "lmtSno"
+        ]
+      },
+      "getBidPblancListInfoThngPurchsObjPrdct02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          }
+        },
+        "fields": [
+          "dlvrPlce",
+          "dlvryCndtnNm",
+          "ntceNticeDt",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "bidClsfcNo",
+          "prdctSno",
+          "dminsttCd",
+          "dminsttNm",
+          "prdctClsfcNo",
+          "prdctClsfcNoNm",
+          "dtilPrdctClsfcNo",
+          "dtilPrdctClsfcNoNm",
+          "prdctSpecNm",
+          "qty",
+          "unit",
+          "uprc",
+          "dlvrTmlmtDt",
+          "dlvrDaynum"
+        ]
+      },
+      "getBidPblancListInfoServcPurchsObjPrdct02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          }
+        },
+        "fields": [
+          "dlvryCndtnNm",
+          "ntceNticeDt",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "bidClsfcNo",
+          "prdctSno",
+          "dminsttCd",
+          "dminsttNm",
+          "prdctClsfcNo",
+          "prdctClsfcNoNm",
+          "dtilPrdctClsfcNo",
+          "dtilPrdctClsfcNoNm",
+          "prdctSpecNm",
+          "qty",
+          "unit",
+          "uprc",
+          "dlvrTmlmtDt",
+          "dlvrDaynum",
+          "dlvrPlce"
+        ]
+      },
+      "getBidPblancListInfoFrgcptPurchsObjPrdct02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": false
+          }
+        },
+        "fields": [
+          "unit",
+          "asignAmt",
+          "asignAmtCrncy",
+          "bidClsfcNo",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "dminsttCd",
+          "dminsttNm",
+          "dtilPrdctClsfcNo",
+          "dtilPrdctClsfcNoNm",
+          "hskNo",
+          "ntceNticeDt",
+          "prdctSno",
+          "qty"
+        ]
+      },
+      "getBidPblancListInfoEorderAtchFileInfo02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "eorderDocDivNm",
+          "eorderAtchFileNm",
+          "eorderAtchFileUrl",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "atchSno"
+        ]
+      },
+      "getBidPblancListInfoEtc02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "bidPrtcptFee",
+          "rmrkCntnts",
+          "bidQlfctRgstCntnts",
+          "sucsfbidMthdNm",
+          "untyNtceNo",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "rgstTyNm",
+          "ntceKindNm",
+          "bidNtceDt",
+          "refNo",
+          "bidNtceNm",
+          "ntceInsttCd",
+          "ntceInsttNm",
+          "dminsttNm",
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "bidBeginDt",
+          "bidClseDt",
+          "opengDt",
+          "ntceSpecDocUrl1",
+          "ntceSpecDocUrl2",
+          "ntceSpecDocUrl3",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl5",
+          "ntceSpecFileNm1",
+          "ntceSpecFileNm2",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "ntceSpecFileNm5",
+          "rbidPermsnYn",
+          "presmptPrce",
+          "opengPlce",
+          "bidNtceDtlUrl",
+          "bidNtceUrl",
+          "bidPrtcptFeePaymntYn",
+          "cmmnSpldmdYn",
+          "rgstDt",
+          "bidGrntymnyPaymntObjYn"
+        ]
+      },
+      "getBidPblancListPPIFnlRfpIssAtchFileInfo02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          }
+        },
+        "fields": [
+          "atchFileNm",
+          "atchFileUrl",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "issDt",
+          "bsnsDivNm",
+          "atchSno",
+          "atchDocDivNm"
+        ]
+      },
+      "getBidPblancListEvaluationIndstrytyMfrcInfo02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          }
+        },
+        "fields": [
+          "bidNtceDt",
+          "VAT",
+          "evlRt",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "ciblAplYn",
+          "cnstrtWkaraMtltyAdvcPsblYn",
+          "cnstrtWkrarDivCd",
+          "bidwinrSlctnBssCd",
+          "cnsttyTyNm",
+          "tmpNm",
+          "indstrytyMfrcFldNm",
+          "presmptAmt",
+          "presmptPrce"
+        ]
+      },
+      "getBidPblancJntcontrctDutyRgnListInfo02": {
+        "parameters": {
+          "numOfRows": {
+            "required": true
+          },
+          "pageNo": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": false
+          }
+        },
+        "fields": [
+          "JntcontrctDutyRgnNm",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "ntceNticeDt",
+          "sno",
+          "rgnDutyJntcontrctRt"
+        ],
+        "number_lookup_required": [
+          "bidNtceNo",
+          "bidNtceOrd"
+        ]
+      },
+      "getBidPblancListInfoCnstwk02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          }
+        },
+        "fields": [
+          "reNtceYn",
+          "rgstTyNm",
+          "ntceKindNm",
+          "ntceInsttOfclTelNo",
+          "ntceInsttOfclEmailAdrs",
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "ntceInsttOfclNm",
+          "exctvNm",
+          "bidQlfctRgstDt",
+          "incntvRgnNm3",
+          "opengPlce",
+          "subsiCnsttyNm8",
+          "subsiCnsttyNm9",
+          "subsiCnsttyNm5",
+          "subsiCnsttyNm6",
+          "indstrytyEvlRt",
+          "mainCnsttyNm",
+          "presmptPrce",
+          "bdgtAmt",
+          "bfSpecRgstNo",
+          "mainCnsttyPresmptPrce",
+          "orderPlanUntyNo",
+          "sucsfbidLwltRate",
+          "bidNtceDt",
+          "bidNtceNm",
+          "ntceInsttCd",
+          "ntceInsttNm",
+          "dminsttCd",
+          "dminsttNm",
+          "refNo",
+          "incntvRgnNm4",
+          "bidNtceOrd",
+          "dcmtgOprtnDt",
+          "intrbidYn",
+          "subsiCnsttyIndstrytyEvlRt9",
+          "cmmnSpldmdMethdCd",
+          "cmmnSpldmdMethdNm",
+          "stdNtceDocUrl",
+          "rgnDutyJntcontrctYn",
+          "chgNtceRsn",
+          "rbidOpengDt",
+          "ciblAplYn",
+          "arsltCmptYn",
+          "pqEvalYn",
+          "ntceDscrptYn",
+          "indutyVAT",
+          "indstrytyMfrcFldEvlYn",
+          "bidWgrnteeRcptClseDt",
+          "dminsttOfclEmailAdrs",
+          "indstrytyLmtYn",
+          "subsiCnsttyIndstrytyEvlRt2",
+          "subsiCnsttyIndstrytyEvlRt3",
+          "subsiCnsttyIndstrytyEvlRt4",
+          "subsiCnsttyIndstrytyEvlRt5",
+          "subsiCnsttyIndstrytyEvlRt6",
+          "subsiCnsttyIndstrytyEvlRt7",
+          "subsiCnsttyIndstrytyEvlRt8",
+          "brffcBidprcPermsnYn",
+          "cnsttyAccotShreRateList",
+          "cnstrtnAbltyEvlAmtList",
+          "dsgntCmptYn",
+          "mainCnsttyCnstwkPrearngAmt",
+          "incntvRgnNm1",
+          "sucsfbidMthdAppStd",
+          "befBidBbancNo",
+          "rgnLmtBidLocplcJdgmBssNm",
+          "aplBssCntnts",
+          "sptDscrptDocUrl2",
+          "sptDscrptDocUrl3",
+          "crdtrNm",
+          "cmmnSpldmdCnum",
+          "bidPrtcptFeePaymntYn",
+          "mtltyAdvcPsblYn",
+          "ntceSpecDocUrl1",
+          "pqApplDocRcptDt",
+          "arsltApplDocRcptMthdNm",
+          "subsiCnsttyNm3",
+          "subsiCnsttyNm4",
+          "sptDscrptDocUrl4",
+          "sptDscrptDocUrl5",
+          "sptDscrptDocUrl1",
+          "bidPrtcptFee",
+          "bidGrntymnyPaymntYn",
+          "bidNtceDtlUrl",
+          "bidNtceUrl",
+          "subsiCnsttyNm7",
+          "subsiCnsttyNm1",
+          "subsiCnsttyNm2",
+          "subsiCnsttyIndstrytyEvlRt1",
+          "cmmnSpldmdAgrmntClseDt",
+          "cmmnSpldmdCorpRgnLmtYn",
+          "bidBeginDt",
+          "bidClseDt",
+          "opengDt",
+          "ntceSpecDocUrl2",
+          "ntceSpecDocUrl3",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl5",
+          "ntceSpecDocUrl6",
+          "ntceSpecDocUrl7",
+          "ntceSpecFileNm5",
+          "rgnLmtBidLocplcJdgmBssCd",
+          "rgstDt",
+          "ntceSpecDocUrl8",
+          "ntceSpecDocUrl9",
+          "ntceSpecFileNm6",
+          "ntceSpecFileNm7",
+          "ntceSpecFileNm8",
+          "ntceSpecFileNm9",
+          "govcnstrtnGovsplyMtrlAmt",
+          "sucsfbidMthdCd",
+          "sucsfbidMthdNm",
+          "chgDt",
+          "cnstrtsiteRgnNm",
+          "contrctrcnstrtnGovsplyMtrlAmt",
+          "mtltyAdvcPsblYnCnstwkNm",
+          "VAT",
+          "govsplyAmt",
+          "cmmnSpldmdAgrmntRcptdocMethd",
+          "rsrvtnPrceReMkngMthdNm",
+          "arsltApplDocRcptDt",
+          "jntcontrctDutyRgnNm1",
+          "jntcontrctDutyRgnNm2",
+          "jntcontrctDutyRgnNm3",
+          "rgnDutyJntcontrctRt",
+          "dtlsBidYn",
+          "bidPrtcptLmtYn",
+          "prearngPrceDcsnMthdNm",
+          "totPrdprcNum",
+          "ntceSpecFileNm10",
+          "ntceSpecDocUrl10",
+          "ntceSpecFileNm1",
+          "ntceSpecFileNm2",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "incntvRgnNm2",
+          "untyNtceNo",
+          "drwtPrdprcNum",
+          "dcmtgOprtnPlce",
+          "rbidPermsnYn",
+          "pqApplDocRcptMthdNm",
+          "bidNtceNo"
+        ]
+      },
+      "getBidPblancListInfoEtcPPSSrch02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "type": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidClseExcpYn": {
+            "required": false
+          },
+          "bidNtceNm": {
+            "required": false
+          },
+          "refNo": {
+            "required": false
+          },
+          "ntceInsttCd": {
+            "required": false
+          },
+          "ntceInsttNm": {
+            "required": false
+          },
+          "dminsttNm": {
+            "required": false
+          }
+        },
+        "fields": [
+          "bidGrntymnyPaymntObjYn",
+          "sucsfbidMthdNm",
+          "rgstDt",
+          "cmmnSpldmdYn",
+          "rmrkCntnts",
+          "bidPrtcptFeePaymntYn",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "rgstTyNm",
+          "ntceKindNm",
+          "bidNtceDt",
+          "bidNtceNm",
+          "refNo",
+          "ntceInsttCd",
+          "ntceInsttNm",
+          "dminsttNm",
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "bidBeginDt",
+          "bidClseDt",
+          "opengDt",
+          "ntceSpecDocUrl1",
+          "ntceSpecDocUrl2",
+          "ntceSpecDocUrl3",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl5",
+          "ntceSpecFileNm1",
+          "ntceSpecFileNm2",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "ntceSpecFileNm5",
+          "rbidPermsnYn",
+          "presmptPrce",
+          "opengPlce",
+          "bidNtceDtlUrl",
+          "bidNtceUrl",
+          "bidPrtcptFee",
+          "untyNtceNo",
+          "bidQlfctRgstCntnts"
+        ]
+      },
+      "getBidPblancIncntvRgnListInfo02": {
+        "parameters": {
+          "numOfRows": {
+            "required": true
+          },
+          "pageNo": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": false
+          }
+        },
+        "fields": [
+          "IncntvRgnNm",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "ntceNticeDt",
+          "sno"
+        ],
+        "number_lookup_required": [
+          "bidNtceNo",
+          "bidNtceOrd"
+        ]
+      },
+      "getBidPblancListInfoAtchFileInfo02": {
+        "parameters": {
+          "numOfRows": {
+            "required": true
+          },
+          "pageNo": {
+            "required": true
+          },
+          "type": {
+            "required": false
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNo": {
+            "required": false
+          },
+          "bidNtceOrd": {
+            "required": false
+          },
+          "bsnsDivCd": {
+            "required": false
+          }
+        },
+        "fields": [
+          "atchFileUrl",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "atchSno",
+          "atchFileNm",
+          "atchDocDivNm",
+          "ntceNticeDt"
+        ],
+        "number_lookup_required": [
+          "bidNtceNo",
+          "bidNtceOrd"
+        ]
+      },
+      "getBidPblancListInfoServcPPSSrch02": {
+        "parameters": {
+          "pageNo": {
+            "required": true
+          },
+          "numOfRows": {
+            "required": true
+          },
+          "inqryDiv": {
+            "required": true
+          },
+          "inqryBgnDt": {
+            "required": false
+          },
+          "inqryEndDt": {
+            "required": false
+          },
+          "bidNtceNm": {
+            "required": false
+          },
+          "ntceInsttCd": {
+            "required": false
+          },
+          "ntceInsttNm": {
+            "required": false
+          },
+          "dminsttCd": {
+            "required": false
+          },
+          "dminsttNm": {
+            "required": false
+          },
+          "refNo": {
+            "required": false
+          },
+          "prtcptLmtRgnCd": {
+            "required": false
+          },
+          "prtcptLmtRgnNm": {
+            "required": false
+          },
+          "indstrytyCd": {
+            "required": false
+          },
+          "indstrytyNm": {
+            "required": false
+          },
+          "presmptPrceBgn": {
+            "required": false
+          },
+          "presmptPrceEnd": {
+            "required": false
+          },
+          "prcrmntReqNo": {
+            "required": false
+          },
+          "bidClseExcpYn": {
+            "required": false
+          },
+          "intrntnlDivCd": {
+            "required": false
+          },
+          "dtilPrdctClsfcNo": {
+            "required": false
+          },
+          "type": {
+            "required": false
+          }
+        },
+        "fields": [
+          "techAbltEvlRt",
+          "indutyVAT",
+          "pubPrcrmntLrgClsfcNm",
+          "opengPlce",
+          "dcmtgOprtnDt",
+          "dcmtgOprtnPlce",
+          "bidNtceDtlUrl",
+          "bidNtceUrl",
+          "bidPrtcptFeePaymntYn",
+          "bidPrtcptFee",
+          "dtlsBidYn",
+          "ntceSpecDocUrl1",
+          "ntceSpecDocUrl2",
+          "cmmnSpldmdCorpRgnLmtYn",
+          "bidBeginDt",
+          "chgNtceRsn",
+          "rbidOpengDt",
+          "dsgntCmptYn",
+          "rbidPermsnYn",
+          "prearngPrceDcsnMthdNm",
+          "totPrdprcNum",
+          "ntceKindNm",
+          "brffcBidprcPermsnYn",
+          "presmptPrce",
+          "cmmnSpldmdAgrmntClseDt",
+          "ntceSpecFileNm1",
+          "ntceSpecFileNm2",
+          "ntceSpecFileNm3",
+          "ntceSpecFileNm4",
+          "ntceSpecFileNm5",
+          "ntceSpecFileNm6",
+          "ntceSpecFileNm7",
+          "ntceSpecFileNm8",
+          "ntceSpecFileNm9",
+          "ntceSpecFileNm10",
+          "rgnLmtBidLocplcJdgmBssCd",
+          "befBidBbancNo",
+          "pubPrcrmntClsfcNm",
+          "bidNtceNo",
+          "bidNtceOrd",
+          "rgstTyNm",
+          "intrbidYn",
+          "bidNtceDt",
+          "refNo",
+          "bidNtceNm",
+          "ntceInsttCd",
+          "ntceInsttNm",
+          "dminsttCd",
+          "dminsttNm",
+          "bidMethdNm",
+          "cntrctCnclsMthdNm",
+          "ntceInsttOfclNm",
+          "ntceInsttOfclTelNo",
+          "bidGrntymnyPaymntYn",
+          "crdtrNm",
+          "ppswGnrlSrvceYn",
+          "srvceDivNm",
+          "prdctClsfcLmtYn",
+          "mnfctYn",
+          "purchsObjPrdctList",
+          "untyNtceNo",
+          "cmmnSpldmdMethdCd",
+          "stdNtceDocUrl",
+          "VAT",
+          "drwtPrdprcNum",
+          "asignBdgtAmt",
+          "bidPrtcptLmtYn",
+          "exctvNm",
+          "bidQlfctRgstDt",
+          "cmmnSpldmdAgrmntRcptdocMethd",
+          "ntceSpecDocUrl7",
+          "ntceSpecDocUrl8",
+          "ntceSpecDocUrl9",
+          "ntceSpecDocUrl10",
+          "pubPrcrmntMidClsfcNm",
+          "pubPrcrmntClsfcNo",
+          "ntceDscrptYn",
+          "rsrvtnPrceReMkngMthdNm",
+          "sucsfbidMthdCd",
+          "infoBizYn",
+          "chgDt",
+          "arsltCmptYn",
+          "dminsttOfclEmailAdrs",
+          "indstrytyLmtYn",
+          "sucsfbidMthdNm",
+          "cmmnSpldmdMethdNm",
+          "bfSpecRgstNo",
+          "orderPlanUntyNo",
+          "sucsfbidLwltRate",
+          "rgstDt",
+          "arsltApplDocRcptMthdNm",
+          "tpEvalYn",
+          "arsltReqstdocRcptDt",
+          "jntcontrctDutyRgnNm3",
+          "reNtceYn",
+          "tpEvalApplClseDt",
+          "jntcontrctDutyRgnNm1",
+          "jntcontrctDutyRgnNm2",
+          "pqApplDocRcptMthdNm",
+          "pqApplDocRcptDt",
+          "tpEvalApplMthdNm",
+          "pqEvalYn",
+          "ntceInsttOfclEmailAdrs",
+          "ntceSpecDocUrl3",
+          "ntceSpecDocUrl4",
+          "ntceSpecDocUrl5",
+          "ntceSpecDocUrl6",
+          "opengDt",
+          "bidClseDt",
+          "bidPrceEvlRt",
+          "sucsfbidMthdAppStd",
+          "rgnLmtBidLocplcJdgmBssNm",
+          "rgnDutyJntcontrctRt",
+          "bidWgrnteeRcptClseDt"
         ]
       }
     }
@@ -7495,7 +7756,7 @@
   "standard": {
     "base_url": "https://apis.data.go.kr/1230000/ao/PubDataOpnStdService",
     "source": "https://www.data.go.kr/data/15058815/openapi.do",
-    "checked": "2026-10-24",
+    "checked": "2026-12-02",
     "operations": {
       "getDataSetOpnStdBidPblancInfo": {
         "parameters": {

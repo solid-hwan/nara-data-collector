@@ -1,4 +1,4 @@
-# 나라장터 데이터 수집기 0.5.1
+# 나라장터 데이터 수집기 0.5.2
 
 **공고·발주계획 검색과 수집**을 위한 MIT 라이선스 Python 도구입니다. 공개 제품명은 나라장터 데이터 수집기, 저장소는 `nara-data-collector`이며 기존 패키지·명령 `nara-data-mcp`는 호환성을 위해 유지합니다. 제작자·저작권자는 SIONLAB입니다.
 
@@ -51,7 +51,7 @@ python3 setup-lab.py
 
 `setup-lab.py`는 이 폴더의 `.venv`만 준비합니다. 의존성 설치에는 네트워크가 필요하지만 `coverage`와 가상 예제는 API 키·외부 조달 호출 없이 실행됩니다. 가상 예제는 공사 공고와 기관 발주계획 두 사례의 JSONL·CSV·Excel을 생성하고 원문을 다시 읽어 대조합니다. 예제 출력은 새 임시 폴더를 사용하세요.
 
-[Releases](https://github.com/solid-hwan/nara-data-collector/releases)에서 검증 ZIP을 받아 압축을 푼 후 `python3 setup-lab.py`를 실행해도 됩니다. PyPI 배포는 하지 않으므로 `pip install nara-data-mcp`를 설치 방법으로 안내하지 않습니다.
+공유받은 ZIP은 함께 제공된 SHA-256과 대조합니다. [GitHub 릴리스](https://github.com/solid-hwan/nara-data-collector/releases)의 공개 버전은 태그에서 확인하세요. ZIP을 압축 해제한 후 `python3 setup-lab.py`를 실행해도 됩니다. PyPI 배포는 하지 않으므로 `pip install nara-data-mcp`를 설치 방법으로 안내하지 않습니다.
 
 기존 가상환경을 직접 관리하는 경우:
 
@@ -132,7 +132,9 @@ coverage = service.coverage()  # 인증·외부 호출 없음
 
 ## 호환과 업그레이드
 
-0.5.0은 명칭 변경판입니다. 기존 `sionlab-procurement`, `python -m sionlab_procurement`, MCP `sionlab_search/detail/collect/coverage/job_status` 호출을 유지합니다. MCP 목록에는 새 이름만 표시합니다. 0.4.0 작업 DB·예산·Excel 형식은 그대로 이어 씁니다.
+0.5.0은 명칭 변경판입니다. 기존 `sionlab-procurement`, `python -m sionlab_procurement`, MCP `sionlab_search/detail/collect/coverage/job_status` 호출을 유지합니다. MCP 목록에는 새 이름만 표시합니다. 0.4.0 작업 DB의 내용과 호출 예산을 조회할 수 있습니다. 0.5.2부터 재개 가능한 조건은 [입출력 계약](docs/contract.md)에서 확인하세요.
+
+0.5.2에서 입찰공고 조회는 조달청의 현행 02 서비스 명세를 사용합니다. 발주계획 Excel 첫 시트에는 계획번호·차수·발주기관·발주예정연월·발주액이 표시됩니다.
 
 기존 패키지와 파일이 겹치므로 새 가상환경에 설치하고 같은 작업 폴더를 지정하는 방법을 권장합니다. 더 오래된 KONEPS 제품의 추천·첨부 분석·설정은 별도 계약입니다. [전환 안내](docs/migration.md)와 보존된 [v0.3.1](https://github.com/solid-hwan/nara-data-collector/tree/v0.3.1)을 확인하세요.
 
@@ -146,7 +148,8 @@ coverage = service.coverage()  # 인증·외부 호출 없음
 
 | 증상 | 확인할 내용 |
 |---|---|
-| missing_api_key | 키가 해당 프로세스에 전달됐는지 확인, 값은 출력하지 않음 |
+| missing_api_key | 키를 해당 프로세스에 전달한 뒤 같은 작업을 명시적으로 재시도합니다. 키 누락만으로 HTTP 호출 예산이 소진되지는 않습니다. |
+| source_contract_changed_use_new_job_id | 이전 DB는 상태 조회·내보내기에 쓸 수 있습니다. 새 명세로 수집하려면 같은 검색 조건과 새 작업 ID를 지정합니다. |
 | query_mismatch_use_new_job_id | 기존 작업 조건 변경 여부, 바꾼 조건은 새 job 사용 |
 | budget_mismatch_use_original_max_calls | 최초 --max-calls와 동일한 값 사용 |
 | call_budget_exhausted | 작업 전체 호출 상한 도달, 자동 연장하지 않음 |

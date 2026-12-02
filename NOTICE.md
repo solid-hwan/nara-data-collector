@@ -6,8 +6,9 @@
 |---|---|---|---|
 | openpyxl | 샘플·저장자료 XLSX 출력 | 3.1.5 | [MIT 고지](docs/licenses/openpyxl-3.1.5.dist-info/LICENCE.rst) |
 | et_xmlfile | openpyxl XML 기록 의존성 | 2.0.0 | [MIT](docs/licenses/et_xmlfile-2.0.0.dist-info/LICENCE.rst), [Python 고지](docs/licenses/et_xmlfile-2.0.0.dist-info/LICENCE.python) |
-| setuptools | 설치 빌드 | 80.9.0 | [MIT](docs/licenses/setuptools-80.9.0.dist-info/licenses/LICENSE) |
-| wheel | 설치 빌드 | 0.45.1 | [MIT](docs/licenses/wheel-0.45.1.dist-info/LICENSE.txt) |
+| setuptools | 설치 빌드 | 84.2.1 | [MIT](docs/licenses/setuptools-84.2.1.dist-info/licenses/LICENSE) |
+| wheel | 빌드 도구 | 0.48.0 | [MIT](docs/licenses/wheel-0.48.0.dist-info/licenses/LICENSE.txt) |
+| packaging | wheel 의존성 | 26.4 | [Apache-2.0 또는 BSD-2-Clause](docs/licenses/packaging-26.4.dist-info/licenses/LICENSE) |
 
 빌드 도구에 포함된 vendored 패키지의 고지도 [고지 목록과 SHA-256](docs/licenses/manifest.json)에 원문으로 보존합니다. 런타임의 전이 의존성은 et_xmlfile이며, Python 표준 라이브러리와 설치된 Python 자체는 배포하지 않습니다.
 

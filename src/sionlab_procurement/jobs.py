@@ -7,9 +7,16 @@ import os
 from pathlib import Path
 import re
 import sqlite3
-from .client import failure
-from .registry import resolve, date_policy
-from .service import canonical, date_windows, prepare, record_key
+from .client import failure, scrub, is_private_field
+from .registry import resolve, date_policy, requires_new_job
+from .service import canonical, date_windows, prepare, record_key, validate_filters, public_record
+
+
+SOURCE_CONTRACT = '2026-12-02'
+CHANGED_PRIVACY_FIELDS = {
+    'exctvnm', 'mkrnm', 'aptceoadrs', 'cnsttyaccotshreratelist',
+    'ntceinsttofcldeptnm', 'dmndinsttofcldeptnm',
+}
 
 
 def job_path(directory, job_id):
@@ -38,7 +45,7 @@ def lock(path):
 
 
 def connect(path, readonly=False):
-    db = sqlite3.connect('file:' + str(path.resolve()) + '?mode=ro',uri=True) if readonly else sqlite3.connect(path)
+    db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro',uri=True) if readonly else sqlite3.connect(path)
     if not readonly:
         db.execute('PRAGMA journal_mode=WAL')
         db.execute('PRAGMA synchronous=FULL')
@@ -72,11 +79,12 @@ def snapshot(db,state,include_data=False):
             'source_totals_by_segment':totals,'read_count':rows[0], 'filtered_count':rows[1],
             'unique_count':count,'calls_reserved':state['calls'],'max_calls':state['max_calls'],
             'checkpoint':{'segment':state['segment'],'page':state['page']},
-            'failed_segments':state['failures'],'query':state['query'],
+            'failed_segments':state['failures'],'query':scrub(state['query']),
             'counts_note':'read/filtered include duplicates; unique_count is persisted deduplication; totals are per-window source reports',
             'snapshot_guarantee':False, 'created_at':state.get('created_at'), 'updated_at':state.get('updated_at')}
     if include_data:
-        result['data']=[json.loads(r[0]) for r in db.execute('SELECT body FROM records ORDER BY key')]
+        operation = state['query'].get('operation')
+        result['data']=[public_record(json.loads(r[0]), operation) for r in db.execute('SELECT body FROM records ORDER BY key')]
     return result
 
 
@@ -109,6 +117,27 @@ def collect(service,job_id,query,max_calls,retry_failed):
                     if max_calls!=state['max_calls']:
                         raise ValueError('budget_mismatch_use_original_max_calls')
                     if state['status']=='complete':return snapshot(db,state,True)
+                    if state.get('source_contract') != SOURCE_CONTRACT:
+                        has_pages = db.execute('SELECT 1 FROM pages LIMIT 1').fetchone() is not None
+                        old_query = state['query']
+                        validate_filters(old_query.get('filters'))
+                        _, _, spec = resolve(old_query['service'], old_query.get('business', 'construction'),
+                                             old_query.get('operation'))
+                        if any(is_private_field(k) for k in (old_query.get('params') or {})):
+                            return failure('private_query_field_not_supported')
+                        # Old deduplication keys and page fingerprints used the previous
+                        # privacy field set. Mixing pages may double-count the same row.
+                        privacy_changed = has_pages and any(k.casefold() in CHANGED_PRIVACY_FIELDS
+                                                            for k in spec['fields'])
+                        if privacy_changed or requires_new_job(old_query, state['windows'], has_pages):
+                            return failure('source_contract_changed_use_new_job_id')
+                        # Before this version each recorded missing-key failure reserved
+                        # one call although no HTTP request could have been made.
+                        local_failures = sum(f['reason'] == 'missing_api_key' for f in state['failures'])
+                        state['calls'] = max(0, state['calls'] - local_failures)
+                        state['source_contract'] = SOURCE_CONTRACT
+                        put_state(db, state)
+                        db.commit()
                     if state['status'] in ('failed','blocked') and not retry_failed:
                         return snapshot(db,state,True)
                 else:
@@ -126,10 +155,11 @@ def collect(service,job_id,query,max_calls,retry_failed):
                     if a in params or b in params:
                         raise ValueError('collection_requires_normalized_dates')
                     windows=list(date_windows(start,end,days)) if start else [(None,None)]
+                    validate_filters(query.get('filters'))
                     initial={**query,'start':windows[0][0],'end':windows[0][1]}
                     prepare(**{k:v for k,v in initial.items() if k!='filters'})
                     state={'job_id':job_id,'created_at':datetime.now(timezone.utc).isoformat(),
-                           'query':query,'windows':windows,'source_totals':[None]*len(windows),
+                           'query':query,'windows':windows,'source_contract':SOURCE_CONTRACT,'source_totals':[None]*len(windows),
                            'segment':0,'page':1,'calls':0,'max_calls':max_calls,'status':'running',
                            'reason':None,'failures':[]}
                     put_state(db,state);db.commit()
@@ -141,10 +171,13 @@ def collect(service,job_id,query,max_calls,retry_failed):
                     start,end=state['windows'][segment]
                     # Reserve before the request. A killed process cannot reset its
                     # budget even if it dies after the API receives a request.
-                    state['calls']+=1
-                    state.update(status='running',reason=None)
-                    put_state(db,state);db.commit()
-                    response=service.search(**{**state['query'],'start':start,'end':end,'page':page})
+                    if getattr(service.client, 'missing_api_key', False):
+                        response = failure('missing_api_key', True)
+                    else:
+                        state['calls']+=1
+                        state.update(status='running',reason=None)
+                        put_state(db,state);db.commit()
+                        response=service.search(**{**state['query'],'start':start,'end':end,'page':page})
                     if response['ok']:
                         total=response['source_total_count'];expected=state['source_totals'][segment]
                         fingerprint=response['page_fingerprint']
@@ -156,7 +189,8 @@ def collect(service,job_id,query,max_calls,retry_failed):
                         if reason:response={**response,**failure(reason)}
                     if not response['ok']:
                         failure_record={'segment':segment,'page':page,'start':start,'end':end,'reason':response['reason']}
-                        state['failures'].append(failure_record)
+                        if response['reason'] != 'missing_api_key' or failure_record not in state['failures']:
+                            state['failures'].append(failure_record)
                         state.update(status='blocked' if response.get('blocked') else 'failed',reason=response['reason'])
                         put_state(db,state);db.commit();break
                     # Entire page and successor cursor are committed together.

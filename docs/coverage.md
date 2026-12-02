@@ -1,10 +1,10 @@
 # 서비스 지원 범위
 
-공식 서비스 명세를 등록한 범위와 실제 성공을 확인한 범위는 다릅니다. 2026-10-24 현재 이 패키지는 아래 11개 공식 서비스의 144개 오퍼레이션을 공통 어댑터에 등록했습니다. 입력명 검증·공통 응답 파싱은 구현했으나 모든 오퍼레이션의 특수 업무조건을 실API로 검증한 것은 아닙니다.
+공식 서비스 명세를 등록한 범위와 실제 성공을 확인한 범위는 다릅니다. 2026-12-02 기준 이 패키지는 아래 11개 공식 서비스의 149개 오퍼레이션을 공통 어댑터에 등록했습니다. 입력명 검증·공통 응답 파싱은 구현했으나 모든 오퍼레이션의 특수 업무조건을 실API로 검증한 것은 아닙니다.
 
 | 분류 | service | 등록 오퍼레이션 | 실제 조회 검증 | 공식 근거 |
 |---|---|---:|---|---|
-| 입찰공고 | `bids` | 25 | `getBidPblancListInfoCnstwk` 각 1건 | [공식 명세](https://www.data.go.kr/data/15129394/openapi.do) |
+| 입찰공고 | `bids` | 30 | 현행 경로 미확인. 구 경로 공사공고 1건(2026-10-24) | [공식 명세](https://www.data.go.kr/data/15129394/openapi.do) |
 | 개찰·최종낙찰 | `awards` | 23 | `getOpengResultListInfoCnstwk` 각 1건 | [공식 명세](https://www.data.go.kr/data/15129397/openapi.do) |
 | 계약 | `contracts` | 21 | 미확인 | [공식 명세](https://www.data.go.kr/data/15129427/openapi.do) |
 | 사전규격 | `specs` | 20 | 미확인 | [공식 명세](https://www.data.go.kr/data/15129437/openapi.do) |
@@ -37,31 +37,38 @@
 
 ### 입찰공고
 
-- `getBidPblancListInfoCnstwk`
-- `getBidPblancListInfoServc`
-- `getBidPblancListInfoFrgcpt`
-- `getBidPblancListInfoThng`
-- `getBidPblancListInfoThngBsisAmount`
-- `getBidPblancListInfoEtcPPSSrch`
-- `getBidPblancListPPIFnlRfpIssAtchFileInfo`
-- `getBidPblancListBidPrceCalclAInfo`
+2026-12-02에 조달청 공개 명세에서 확인한 `BidPublicInfoService02`의 경로입니다. 기존 호출 이름과 현행 경로의 대응은 coverage의 `operation_aliases`에서 확인합니다.
+
+- `getBidPblancIncntvRgnListInfo02`
+- `getBidPblancJntcontrctDutyRgnListInfo02`
+- `getBidPblancListBidPrceCalclAInfo02`
 - `getBidPblancListEvaluationIndstrytyMfrcInfo`
-- `getBidPblancListInfoEtc`
-- `getBidPblancListInfoEorderAtchFileInfo`
-- `getBidPblancListInfoFrgcptPurchsObjPrdct`
-- `getBidPblancListInfoServcPurchsObjPrdct`
-- `getBidPblancListInfoThngPurchsObjPrdct`
-- `getBidPblancListInfoPrtcptPsblRgn`
-- `getBidPblancListInfoLicenseLimit`
-- `getBidPblancListInfoCnstwkBsisAmount`
-- `getBidPblancListInfoThngPPSSrch`
-- `getBidPblancListInfoFrgcptPPSSrch`
-- `getBidPblancListInfoServcPPSSrch`
-- `getBidPblancListInfoCnstwkPPSSrch`
-- `getBidPblancListInfoChgHstryServc`
-- `getBidPblancListInfoChgHstryCnstwk`
-- `getBidPblancListInfoChgHstryThng`
-- `getBidPblancListInfoServcBsisAmount`
+- `getBidPblancListEvaluationIndstrytyMfrcInfo02`
+- `getBidPblancListInfoAtchFileInfo02`
+- `getBidPblancListInfoChgHstryCnstwk02`
+- `getBidPblancListInfoChgHstryServc02`
+- `getBidPblancListInfoChgHstryThng02`
+- `getBidPblancListInfoCnstwk02`
+- `getBidPblancListInfoCnstwkBsisAmount02`
+- `getBidPblancListInfoCnstwkPPSSrch02`
+- `getBidPblancListInfoEorderAtchFileInfo02`
+- `getBidPblancListInfoEtc02`
+- `getBidPblancListInfoEtcPPSSrch02`
+- `getBidPblancListInfoFrgcpt02`
+- `getBidPblancListInfoFrgcptPPSSrch02`
+- `getBidPblancListInfoFrgcptPurchsObjPrdct02`
+- `getBidPblancListInfoLicenseLimit02`
+- `getBidPblancListInfoPrtcptPsblRgn02`
+- `getBidPblancListInfoServc02`
+- `getBidPblancListInfoServcBsisAmount02`
+- `getBidPblancListInfoServcPPSSrch02`
+- `getBidPblancListInfoServcPurchsObjPrdct02`
+- `getBidPblancListInfoThng02`
+- `getBidPblancListInfoThngBsisAmount02`
+- `getBidPblancListInfoThngPPSSrch02`
+- `getBidPblancListInfoThngPurchsObjPrdct02`
+- `getBidPblancListPPIFnlRfpIssAtchFileInfo02`
+- `getBidPblancSubsiCnsttyIndstrytyListInfo02`
 
 ### 개찰·최종낙찰
 
@@ -214,9 +221,9 @@
 
 ## 명세 해석과 미확인 조건
 
-- 일반 날짜 구간은 보수적으로 최대 7일로 나눕니다. 표준 입찰·계약의 공식 최대 1개월을 넘지 않도록 28일, 표준 개찰은 공식 1주일을 적용합니다.
+- 일반 날짜 구간은 보수적으로 최대 7일로 나눕니다. 표준 입찰·낙찰은 최대 7일, 표준 계약은 최대 1일입니다. 표준 공고와 계약의 조회기간은 2026-11-10 조달청 변경 공지에 따릅니다.
 - 발주계획의 공식 1.1 참고문서에서 기본 조회의 발주년월·게시기간 조건부 필수를 추가 확인했습니다. 웹 Swagger의 required=false만으로 이 조건을 없애지 않았습니다.
 - 가격은 참고자료이며 실거래 단가가 아닙니다. 기본 가격 조회에는 날짜 파라미터가 없습니다. 날짜가 필요한 추가 가격 오퍼레이션은 공식 원시 파라미터를 명시합니다.
 - 계약과정은 시작 식별자에 연결된 자료를 조회합니다. 모든 단계가 원천에 존재한다는 보장을 하지 않습니다.
 - 각종 상세 하위항목의 금액·면허·지역·첨부파일·복수예비가격을 하나의 결과로 자동 병합하지 않습니다. 원천 자료의 의미와 입력 조건은 공식 명세에서 확인해야 합니다.
-- 모든 service별 기본 라우팅은 가상 응답으로 시험하며, 나머지 144개 등록명은 식별자/스키마 대응을 검사합니다. 이것을 144개 실API 성공으로 표시하지 않습니다.
+- 모든 service별 기본 라우팅은 가상 응답으로 시험하며, 149개 등록명은 식별자와 스키마 대응을 검사합니다. 과거 실조회 범위는 위 네 건입니다.

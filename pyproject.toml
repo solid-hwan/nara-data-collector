@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "nara-data-mcp"
-version = "0.5.1"
+version = "0.5.2"
 description = "나라장터 데이터 수집기 — 공고·발주계획 검색과 수집"
 requires-python = ">=3.11"
 license = "MIT"

@@ -2,12 +2,13 @@ import argparse
 import json
 import os
 from pathlib import Path
+from . import __version__
 from .client import Client, failure
 from .service import Procurement
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(prog='nara-data-mcp', description='나라장터 데이터 수집기 0.5.1 — 공고·발주계획 검색과 수집')
+    parser=argparse.ArgumentParser(prog='nara-data-mcp', description=f'나라장터 데이터 수집기 {__version__} — 공고·발주계획 검색과 수집')
     parser.add_argument('--job-dir',default=os.environ.get('SIONLAB_JOB_DIR','jobs'))
     commands=parser.add_subparsers(dest='command',required=True)
     commands.add_parser('serve',help='MCP stdio server')

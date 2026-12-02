@@ -25,6 +25,22 @@ class ExportTests(unittest.TestCase):
                     for cell in row:self.assertNotEqual(cell.data_type,'f')
             book.close()
 
+    def test_plan_overview_preserves_identifiers_month_organization_and_amount(self):
+        raw = {'orderPlanUntyNo': 'SYNTH-01', 'orderOrd': '001', 'bizNm': '가상 계획',
+               'orderInsttNm': '가상기관', 'orderInsttCd': 'SYNTH-ORG', 'orderYear': '2026',
+               'orderMnth': '03', 'sumOrderAmt': '12345678901234567890'}
+        record = normalize(raw, 'getOrderPlanSttusListCnstwk')
+        with tempfile.TemporaryDirectory() as temp:
+            export_records([record], temp, context={'query': {'service': 'plans'}})
+            book = load_workbook(Path(temp) / 'records.xlsx', read_only=True)
+            headers, values = list(book['Overview'].values)
+            self.assertEqual(dict(zip(headers[:8], values[:8])), {
+                '발주계획통합번호': 'SYNTH-01', '차수': '001', '사업명': '가상 계획', '발주기관': '가상기관',
+                '발주기관코드': 'SYNTH-ORG', '발주연도': '2026', '발주월': '03',
+                '발주금액(원문)': '12345678901234567890'})
+            self.assertEqual(json.loads(book['records']['B2'].value), raw)
+            book.close()
+
     def test_offline_examples_execute_and_reopen(self):
         import subprocess,sys
         with tempfile.TemporaryDirectory() as temp:

@@ -236,7 +236,10 @@ class Contracts(unittest.TestCase):
 
     def test_live_coverage_is_only_four_operation_samples(self):
         c=Procurement.coverage();samples=[s for service in c['services'] for s in service['live_samples']]
-        self.assertEqual(len(samples),4);self.assertTrue(all(s['partial'] for s in samples))
+        self.assertEqual(len(samples),3)
+        old=[s for service in c['services'] for s in service['historical_live_samples']]
+        self.assertEqual([s['operation'] for s in old], ['getBidPblancListInfoCnstwk'])
+        self.assertTrue(all(s['partial'] for s in samples + old))
         self.assertTrue(all(s['live_verified'] is None for s in c['services']))
         self.assertFalse(c['all_services_live_verified'])
 

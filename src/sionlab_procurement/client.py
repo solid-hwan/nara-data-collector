@@ -7,15 +7,29 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from . import __version__
 from .registry import REGISTRY
 
 BLOCK_CODES = {'20', '21', '22', '23', '29', '30', '31', '32', '33'}
-PRIVATE = re.compile(r'ofcl|tel|fax|e?mail|phone|mobile|담당|연락|ceonm|rprsntnm|corpList|dminsttList', re.I)
+# Official fields such as cnsttyAccotShreRateList contain "tel" across
+# a word boundary. Match contact suffixes, leaving rates and departments intact.
+CONTACT_FIELD = re.compile(
+    r'(?:tel|telephone|fax|phone|mobile)(?:no|num|number)?$|(?:e?mail)(?:adrs|address)?$'
+    r'|(?:ofcl)(?!dept(?:nm|cd)$)|ceonm$|rprsntnm$|담당자|연락|전화|이메일', re.I)
+PRIVATE_FIELDS = {
+    'exctvnm', 'mkrnm', 'aptceoadrs', 'corplist', 'dminsttlist',
+    'servicekey', 'apikey', 'api_key', 'data_go_kr_api_key',
+}
+
+
+def is_private_field(name):
+    return name.casefold() in PRIVATE_FIELDS or bool(CONTACT_FIELD.search(name))
 
 
 def scrub(value):
     if isinstance(value, dict):
-        return {k: scrub(v) for k, v in value.items() if not PRIVATE.search(k)}
+        return {k: scrub(v) for k, v in value.items()
+                if not is_private_field(k)}
     if isinstance(value, list):
         return [scrub(v) for v in value]
     return value
@@ -45,9 +59,13 @@ class Client:
         self._last = 0.0
         self._lock = threading.Lock()
 
+    @property
+    def missing_api_key(self):
+        return self.transport is None and not self._key
+
     def _fetch(self, url, params):
         query = urllib.parse.urlencode({**params, 'serviceKey': self._key})
-        request = urllib.request.Request(url + '?' + query, headers={'User-Agent': 'SIONLAB-Procurement/0.4.0', 'Accept': 'application/json'})
+        request = urllib.request.Request(url + '?' + query, headers={'User-Agent': f'SIONLAB-Procurement/{__version__}', 'Accept': 'application/json'})
         opener = urllib.request.build_opener(NoRedirect())
         with opener.open(request, timeout=self.timeout) as response:
             raw = response.read(16 * 1024 * 1024 + 1)
@@ -68,7 +86,7 @@ class Client:
             return failure('invalid_json_response')
 
     def request(self, service, operation, params):
-        if self.transport is None and not self._key:
+        if self.missing_api_key:
             return failure('missing_api_key', True)
         url = REGISTRY[service]['base_url'] + '/' + operation
         with self._lock:
@@ -77,7 +95,7 @@ class Client:
                 time.sleep(pause)
             self._last = time.monotonic()
             try:
-                payload = self.transport(url, dict(params)) if self.transport else self._fetch(url, params)
+                payload = self.transport(url, dict(params)) if self.transport is not None else self._fetch(url, params)
             except urllib.error.HTTPError as exc:
                 return failure('http_' + str(exc.code), exc.code in (401, 403, 429))
             except (OSError, ValueError, TimeoutError):

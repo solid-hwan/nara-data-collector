@@ -8,7 +8,8 @@ from urllib.parse import urlsplit
 from openpyxl import Workbook
 from openpyxl.cell import WriteOnlyCell
 from openpyxl.styles import Font, PatternFill
-from .service import canonical
+from .client import scrub
+from .service import canonical, public_record
 
 
 def readable_cell(sheet, value, *, link=False, header=False):
@@ -34,6 +35,10 @@ def readable_cell(sheet, value, *, link=False, header=False):
 
 def export_records(records,destination, *, context=None):
     destination=Path(destination);destination.mkdir(parents=True,exist_ok=True)
+    # Python callers may supply rows read from an older collector directly.
+    context = context or {}
+    query = context.get('query') or {}
+    records = [public_record(record, query.get('operation')) for record in records]
     rows=[{'record_index':str(i+1),'raw':canonical(r['raw']),'normalized':canonical(r['normalized']),
            'missing_reasons':canonical(r['missing_reasons'])} for i,r in enumerate(records)]
     columns=['record_index','raw','normalized','missing_reasons']
@@ -44,7 +49,15 @@ def export_records(records,destination, *, context=None):
     workbook=Workbook(write_only=True)
     overview=workbook.create_sheet('Overview');metadata=workbook.create_sheet('Collection')
     sheet=workbook.create_sheet('records');overflow=workbook.create_sheet('long_values')
-    headers=['공고번호','차수','공고명','공고기관','수요기관','게시일시','마감일시','추정가격(원문)','원문 링크','결과 의미','원문 행']
+    source = query.get('service')
+    plan_view = source == 'plans' or (
+        source is None and bool(records)
+        and all('orderPlanUntyNo' in record['raw'] for record in records))
+    if plan_view:
+        headers = ['발주계획통합번호', '차수', '사업명', '발주기관', '발주기관코드', '발주연도', '발주월',
+                   '발주금액(원문)', '게시일자', '결과 의미', '원문 행']
+    else:
+        headers=['공고번호','차수','공고명','공고기관','수요기관','게시일시','마감일시','추정가격(원문)','원문 링크','결과 의미','원문 행']
     overview.freeze_panes='A2'
     overview.auto_filter.ref=f'A1:K{len(records)+1}'
     for col,width in [('A',22),('B',10),('C',65),('D',30),('E',30),('F',23),('G',23),('H',25),('I',60),('J',30),('K',12)]:
@@ -52,14 +65,19 @@ def export_records(records,destination, *, context=None):
     overview.append([readable_cell(overview,x,header=True) for x in headers])
     for index,record in enumerate(records,1):
         raw=record['raw'];normalized=record['normalized']
-        values=[raw.get('bidNtceNo') or raw.get('untyCntrctNo'),raw.get('bidNtceOrd') or raw.get('cntrctOrd'),
-                normalized.get('title'),raw.get('ntceInsttNm') or raw.get('cntrctInsttNm'),raw.get('dminsttNm'),
-                raw.get('bidNtceDt'),raw.get('bidClseDt'),raw.get('presmptPrce'),
-                raw.get('bidNtceDtlUrl') or raw.get('bidNtceUrl') or raw.get('cntrctDtlInfoUrl'),
-                normalized.get('record_semantics'),index]
-        overview.append([readable_cell(overview,x,link=i==8) for i,x in enumerate(values)])
-    context=context or {}
-    scope={key:context.get(key) for key in ('job_id','status','partial','reason','query','source_total_count',
+        if plan_view:
+            values = [raw.get('orderPlanUntyNo'), raw.get('orderOrd'), normalized.get('title'),
+                      raw.get('orderInsttNm'), raw.get('orderInsttCd'), raw.get('orderYear'),
+                      raw.get('orderMnth'), raw.get('sumOrderAmt'), raw.get('nticeDt'),
+                      normalized.get('record_semantics'), index]
+        else:
+            values=[raw.get('bidNtceNo') or raw.get('untyCntrctNo'),raw.get('bidNtceOrd') or raw.get('cntrctOrd'),
+                    normalized.get('title'),raw.get('ntceInsttNm') or raw.get('cntrctInsttNm'),raw.get('dminsttNm'),
+                    raw.get('bidNtceDt'),raw.get('bidClseDt'),raw.get('presmptPrce'),
+                    raw.get('bidNtceDtlUrl') or raw.get('bidNtceUrl') or raw.get('cntrctDtlInfoUrl'),
+                    normalized.get('record_semantics'),index]
+        overview.append([readable_cell(overview, x, link=not plan_view and i == 8) for i, x in enumerate(values)])
+    scope={key:scrub(context.get(key)) for key in ('job_id','status','partial','reason','query','source_total_count',
         'source_total_reason','read_count','filtered_count','unique_count','calls_reserved','max_calls','checkpoint',
         'failed_segments','created_at','updated_at','snapshot_guarantee')}
     scope.update(exported_at=datetime.now(timezone.utc).isoformat(),exported_rows=len(records),
